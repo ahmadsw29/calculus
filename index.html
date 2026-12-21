@@ -355,11 +355,11 @@ code{background:var(--grid);padding:1px 6px;border-radius:6px;font-size:15px}
 #mprog{height:6px;background:#ffffff26;border-radius:9px;margin-top:14px;overflow:hidden}#mprog i{display:block;height:100%;width:0;background:#ffe066;transition:width .4s}
 #mbody{padding:18px 22px 6px}
 .mblk{margin:0 0 16px}.mblk h3{font-size:17px;color:var(--blue);margin:0 0 6px}
-#mint{background:var(--hl);color:light-dark(#2b2300,#fff3c4);border-radius:12px;padding:12px 16px;min-height:52px;font-size:17px}
-#mvz{background:var(--band);border-radius:14px;padding:10px;color:#dbe4ff;font-size:14px}#mcv{width:100%;height:240px;display:block}
-#mq{font-weight:600;font-size:17px;line-height:1.9}
+#mint{background:var(--hl);color:light-dark(#2b2300,#fff3c4);border-radius:12px;padding:14px 18px;min-height:52px;font-size:19px;line-height:1.95}
+#mvz{background:var(--band);border-radius:14px;padding:10px;color:#dbe4ff;font-size:14px}#mcv{width:100%;height:330px;display:block}#mvro{min-height:26px;margin:6px 4px 2px;font-size:16px;color:#fff;font-weight:600}#mvro .katex{font-size:1.05em}@media(max-width:600px){#mcv{height:260px}}
+#mq{font-weight:600;font-size:19px;line-height:2}
 #msteps{list-style:none;padding:0;margin:8px 0 0;counter-reset:s}
-#msteps li{counter-increment:s;position:relative;padding:10px 14px;padding-inline-start:46px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin:8px 0;min-height:48px;line-height:1.9;animation:min .25s ease-out}
+#msteps li{counter-increment:s;position:relative;padding:10px 14px;padding-inline-start:46px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin:10px 0;min-height:48px;font-size:18.5px;line-height:2;animation:min .25s ease-out}
 #msteps li::before{content:counter(s);position:absolute;inset-inline-start:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font:700 14px/24px Rubik,sans-serif;text-align:center}
 #msteps li.cur{border-color:var(--blue)}
 .caret{display:inline-block;width:2px;height:1.1em;background:var(--blue);vertical-align:-3px;margin-inline-start:2px;animation:blink .8s steps(1) infinite}
@@ -374,7 +374,8 @@ code{background:var(--grid);padding:1px 6px;border-radius:6px;font-size:15px}
 .sitem .more{display:block;margin-top:10px;color:var(--blue);font-weight:600;font-size:15px}
 .sitem.und{border-color:var(--ok)}.sitem.und .more::after{content:" · ✓ הבנתי";color:var(--ok)}
 #msteps li,#mq,#mst,#mint,.sitem>div,.qz .qq{overflow-x:auto;overflow-y:hidden}
-#mtk{border:2px solid var(--ok);background:var(--okbg);border-radius:12px;padding:12px 16px;font-weight:600;font-size:17px;overflow-x:auto}
+#mtk{border:2px solid var(--ok);background:var(--okbg);border-radius:12px;padding:14px 18px;font-weight:600;font-size:19px;line-height:1.95;overflow-x:auto}
+.mblock{display:block;margin:4px 0 6px;padding:6px 12px;border-radius:10px;background:color-mix(in srgb,var(--blue) 7%,transparent);text-align:right;width:fit-content;max-width:100%;overflow-x:auto}.mblock .katex{font-size:1.18em}#mint .mblock,#mtk .mblock{background:#ffffff40}
 #lund{margin-top:12px;max-width:420px}#lund .bar{background:#ffffff33}#lund .bar i{background:#ffe066}#lund small{color:#dbe4ff}
 </style>
 <div id="mod" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle"><div id="mbox">
@@ -711,6 +712,7 @@ function plot(cv,S){const cx=cv.getContext('2d');const w=cv.clientWidth,h=cv.cli
   cx.textAlign='center';for(let v=Math.ceil(x0/sx)*sx;v<=x1;v+=sx){if(Math.abs(v)<sx/2)continue;cx.fillText(fl(v),X(v),ax)}cx.textAlign='left';for(let v=Math.ceil(y0/sy)*sy;v<=y1;v+=sy){if(Math.abs(v)<sy/2)continue;cx.fillText(fl(v),ay,Y(v)+4)}
   const pg=S.prog==null?1:S.prog;
   if(S.band){const[L,e]=S.band;cx.fillStyle=dk?'rgba(255,224,102,.18)':'rgba(255,200,0,.18)';cx.fillRect(0,Y(L+e),w,Y(L-e)-Y(L+e))}
+  if(S.vb){cx.fillStyle=dk?'rgba(255,255,255,.12)':'rgba(29,78,216,.10)';cx.fillRect(X(S.vb[0]),0,X(S.vb[1])-X(S.vb[0]),h)}
   cx.setLineDash([6,5]);cx.lineWidth=1.5;cx.strokeStyle=dk?'rgba(255,154,162,.9)':css('--red');(S.vl||[]).forEach(v=>{cx.beginPath();cx.moveTo(X(v),0);cx.lineTo(X(v),h);cx.stroke()});(S.hl||[]).forEach(v=>{cx.beginPath();cx.moveTo(0,Y(v));cx.lineTo(w,Y(v));cx.stroke()});cx.setLineDash([]);
   const PAL=dk?['#ffe066','#ffffff','#ff9aa2','#7ee0c3']:[css('--blue'),css('--red'),css('--ok'),'#b26b00'];
   S.fs.forEach((F,k)=>{const n=Math.max(200,Math.round(w*1.5)),xe=x0+(x1-x0)*pg;cx.strokeStyle=F.col||PAL[k%PAL.length];cx.lineWidth=F.w||(k?2.2:3);cx.setLineDash(F.dash||[]);cx.beginPath();let pen=false,py=0;
@@ -718,6 +720,8 @@ function plot(cv,S){const cx=cv.getContext('2d');const w=cv.clientWidth,h=cv.cli
       if(pen&&(Math.abs(yy-py)>h*0.9||(F.jump&&Math.abs(yy-py)>h*0.05))){pen=false}if(!pen){cx.moveTo(X(x),yy);pen=true}else cx.lineTo(X(x),yy);py=yy}cx.stroke()});cx.setLineDash([]);
   if(pg>=1){(S.lines||[]).forEach(l=>{cx.strokeStyle=l[4]||(dk?'#ffffff':css('--ink'));cx.lineWidth=l[6]||2;cx.setLineDash(l[5]||[]);cx.beginPath();cx.moveTo(X(l[0]),Y(l[1]));cx.lineTo(X(l[2]),Y(l[3]));cx.stroke()});cx.setLineDash([]);
     (S.pts||[]).forEach(p=>{cx.beginPath();cx.arc(X(p[0]),Y(p[1]),5.5,0,7);cx.lineWidth=2.5;cx.strokeStyle=p[3]||PAL[0];if(p[2]){cx.fillStyle=dk?'#14285e':css('--card');cx.fill();cx.stroke()}else{cx.fillStyle=p[3]||PAL[0];cx.fill()}})}
+  if(S.labels&&pg>=1){cx.font='600 14px Assistant,Rubik,sans-serif';const used=[];S.fs.forEach((F,k)=>{const t=S.labels[k];if(!t)return;const cands=[.86,.74,.62,.5,.3,.18,.94].map(c=>(c+k*.07)%1);for(const c of cands){const x=x0+(x1-x0)*c,y=F.f(x);if(!Number.isFinite(y))continue;const px=X(x),py=Y(y)-12;const tw=cx.measureText(t).width+12;if(py<14||py>h-10||px-tw/2<4||px+tw/2>w-4)continue;if(used.some(u=>Math.abs(u[0]-px)<tw&&Math.abs(u[1]-py)<22))continue;used.push([px,py]);
+      const col=F.col||PAL[k%PAL.length];cx.fillStyle=dk?'rgba(10,20,60,.82)':'rgba(255,255,255,.9)';cx.beginPath();cx.roundRect(px-tw/2,py-11,tw,22,8);cx.fill();cx.strokeStyle=col;cx.lineWidth=1.5;cx.stroke();cx.fillStyle=col;cx.textAlign='center';cx.fillText(t,px,py+5);break}})}
   return{X,Y,x0,x1,y0,y1,w,h,PAL}}
 const lineThrough=(x0,y0,m,a,b)=>[a,y0+m*(a-x0),b,y0+m*(b-x0)];
 function numD(f,x){const h=1e-5*Math.max(1,Math.abs(x));return(f(x+h)-f(x-h))/(2*h)}
@@ -906,29 +910,54 @@ function undMeter(n){const el=$('#lund');if(!el)return;const t=LL(n).s.length,u=
 let MK=null,runId=0,paused=false,spd=2,mAnim=null;
 const sleep=ms=>new Promise(res=>setTimeout(res,ms));
 async function wait(ms,id){let left=ms;while(left>0){if(id!==runId)throw 'stop';if(paused){await sleep(80);continue}const t=Math.min(30,left);await sleep(t);left-=t}if(id!==runId)throw 'stop'}
-async function typeIn(el,s,id){const P=prep(s);if(P.lead){const ld=document.createElement('span');ld.className='mlead pop';ld.innerHTML=tx(P.lead);el.appendChild(ld);await wait(300/spd,id)}const parts=P.s.split(/(\$[^$]+\$)/).filter(Boolean);const car=document.createElement('span');car.className='caret';el.appendChild(car);
-  for(const p of parts){if(p.length>2&&p[0]==='$'){const m=document.createElement('span');m.className='pop';m.innerHTML=tx(p.slice(1,-1));el.insertBefore(m,car);await wait(260/spd,id)}
-    else{const t=document.createTextNode('');el.insertBefore(t,car);for(let i=0;i<p.length;i+=spd){t.data=p.slice(0,i+spd);await wait(26,id)}}}
+async function typeIn(el,s,id){const P=prep(s);if(P.lead){const ld=document.createElement('span');ld.className='mblock pop';ld.innerHTML=tx(P.lead);el.appendChild(ld);await wait(350/spd,id)}const parts=P.s.split(/(\$[^$]+\$)/).filter(Boolean);const car=document.createElement('span');car.className='caret';el.appendChild(car);let afterBlock=false;
+  for(let p of parts){if(p.length>2&&p[0]==='$'){const t=p.slice(1,-1),big=BIGM(t);const m=document.createElement('span');m.className=big?'mblock pop':'pop';m.innerHTML=tx(t);el.insertBefore(m,car);afterBlock=big;await wait((big?420:260)/spd,id)}
+    else{if(afterBlock)p=p.replace(/^\s*[.,;:]\s*/,'');afterBlock=false;if(!p)continue;const t=document.createTextNode('');el.insertBefore(t,car);for(let i=0;i<p.length;i+=spd){t.data=p.slice(0,i+spd);await wait(26,id)}}}
   car.remove()}
+const BIGM=t=>t.length>=24||(/\\frac|\\int|\\sum|\\lim|cases|\\Rightarrow|\\iff/.test(t)&&t.length>=12);
+function rB(s){const P=prep(s);let out=P.lead?`<span class="mblock">${tx(P.lead)}</span>`:'';let afterBlock=false;
+  P.s.split(/(\$[^$]+\$)/).forEach(p=>{if(!p)return;if(p.length>2&&p[0]==='$'){const m=p.slice(1,-1);if(BIGM(m)){out+=`<span class="mblock">${tx(m)}</span>`;afterBlock=true}else{out+=tx(m);afterBlock=false}}else{let q=p;if(afterBlock)q=q.replace(/^\s*[.,;:]\s*/,'');out+=esc(q);afterBlock=false}});return out}
 function setProg(k,t){$('#mprog i').style.width=(100*k/t)+'%'}
 function gotBtn(){const g=$('#mgot'),on=!!S.und[MK];g.classList.toggle('on',on);g.textContent=on?'✓ הבנתי (לחץ לביטול)':'✓ הבנתי'}
 function endPlay(){const b=$('#mplay');b.textContent='▶ הפעל שוב';b.dataset.st='end';if(!S.und[MK])$('#mgot').classList.add('pulse')}
-function showAll(){runId++;paused=false;const d=D[MK];$('#mint').innerHTML=r(d.i);$('#msteps').innerHTML=d.st.map(s=>`<li>${r(s)}</li>`).join('');$('#mtkw').hidden=!d.t;$('#mtk').innerHTML=d.t?r(d.t):'';setProg(1,1);endPlay()}
+function showAll(){runId++;paused=false;const d=D[MK];$('#mint').innerHTML=rB(d.i);$('#msteps').innerHTML=d.st.map(s=>`<li>${rB(s)}</li>`).join('');$('#mtkw').hidden=!d.t;$('#mtk').innerHTML=d.t?rB(d.t):'';setProg(1,1);vizStep(d.st.length-1);endPlay()}
 async function play(){const d=D[MK],id=++runId;paused=false;const b=$('#mplay');b.textContent='⏸ השהה';b.dataset.st='run';$('#mgot').classList.remove('pulse');
   const tot=d.st.length+1+(d.t?1:0);$('#mint').innerHTML='';$('#msteps').innerHTML='';$('#mtkw').hidden=true;$('#mtk').innerHTML='';setProg(0,tot);
   if(rm){showAll();return}
   try{await typeIn($('#mint'),d.i,id);setProg(1,tot);await wait(500,id);
-    for(let k=0;k<d.st.length;k++){$$('#msteps li').forEach(x=>x.classList.remove('cur'));const li=document.createElement('li');li.className='cur';$('#msteps').appendChild(li);
+    for(let k=0;k<d.st.length;k++){$$('#msteps li').forEach(x=>x.classList.remove('cur'));const li=document.createElement('li');li.className='cur';$('#msteps').appendChild(li);vizStep(k);
       li.scrollIntoView({block:'nearest',behavior:'smooth'});await typeIn(li,d.st[k],id);setProg(k+2,tot);await wait(700,id)}
     $$('#msteps li').forEach(x=>x.classList.remove('cur'));
     if(d.t){$('#mtkw').hidden=false;$('#mtkw').scrollIntoView({block:'nearest',behavior:'smooth'});await typeIn($('#mtk'),d.t,id);setProg(tot,tot)}endPlay()}catch(e){}}
-function vizRun(g){cancelAnimationFrame(mAnim);const w=$('#mvzw');if(!g){w.hidden=true;return}let S;try{S=gSpec(g)}catch(e){w.hidden=true;return}w.hidden=false;const PAL=['#ffe066','#ffffff','#ff9aa2','#7ee0c3'];
+const PALD=['#ffe066','#ffffff','#ff9aa2','#7ee0c3'];
+const pretty=s=>{let t=s.replace(/\*/g,'').replace(/\^2(?![0-9])/g,'²').replace(/\^3(?![0-9])/g,'³').replace(/\^4(?![0-9])/g,'⁴').replace(/exp\(x\)/g,'eˣ').replace(/exp\(/g,'e^(').replace(/sqrt/g,'√').replace(/pi/g,'π').replace(/abs\(x\)/g,'|x|').replace(/floor\(x\)/g,'[x]');return t.length<=18?'y = '+t:null};
+let VZ=null,vzTok=0;
+const fmt=v=>Number.isFinite(v)?(+v.toFixed(3)).toString():'—';
+function vzSpec(g){const S=gSpec(g);const nm=g.nm||g.f.map((s,k)=>pretty(s)||['f','g','h','k'][k]);S.labels=nm;S.vb=g.vb;return S}
+function vzDraw(S){plot($('#mcv'),S)}
+function anim(dur,fn,tok){return new Promise(res=>{if(rm){fn(1);res();return}const t0=performance.now();const fr=t=>{if(tok!==vzTok){res();return}const k=Math.min(1,(t-t0)/dur);fn(k);if(k<1)mAnim=requestAnimationFrame(fr);else res()};mAnim=requestAnimationFrame(fr)})}
+const ro=h=>{$('#mvro').innerHTML=h};
+async function vizRun(g){cancelAnimationFrame(mAnim);const tok=++vzTok;const w=$('#mvzw');VZ=null;if(!g){w.hidden=true;return}let S;try{S=vzSpec(g)}catch(e){w.hidden=true;return}w.hidden=false;
   const labs=g.lab||g.f.map(s=>'y='+tex(parse(s)));
-  $('#mvzc').innerHTML=labs.map((s,i)=>`<span style="color:${PAL[i%4]};font-size:18px">●</span> ${tx(s)}`).join(' &nbsp; ')+(g.tan!=null?' &nbsp;· לבן: המשיק':'')+(g.ch?' &nbsp;· ורוד מקווקו: המיתר':'')+(g.band?' &nbsp;· הרצועה הצהובה: '+tx('L\\pm\\varepsilon'):'')+((g.vl||g.hl)?' &nbsp;· קווים מקווקוים: ישרים חשובים':'')+` <button id="mvr" style="min-height:34px;padding:2px 10px;margin-inline-start:8px;background:transparent;color:#fff;border-color:#ffffff55">↻ שוב</button>`;
-  $('#mvr').onclick=()=>vizRun(g);const t0=performance.now();
-  const fr=t=>{const k=rm?1:Math.min(1,Math.max(0,(t-t0-300)/1400));S.prog=k<1?k*k*(3-2*k):1;plot($('#mcv'),S);if(k<1)mAnim=requestAnimationFrame(fr)};mAnim=requestAnimationFrame(fr)}
+  $('#mvzc').innerHTML=`<div id="mvro"></div>`+labs.map((s,i)=>`<span style="color:${PALD[i%4]};font-size:18px">●</span> ${tx(s)}`).join(' &nbsp; ')+(g.band?' &nbsp;· הרצועה הצהובה: '+tx('L\\pm\\varepsilon'):'')+(g.vb?' &nbsp;· הרצועה האנכית: הסביבה של הנקודה':'')+((g.vl||g.hl)?' &nbsp;· קווים מקווקוים: ישרים חשובים':'')+` <button id="mvr" style="min-height:34px;padding:2px 10px;margin-inline-start:8px;background:transparent;color:#fff;border-color:#ffffff55">↻ שוב</button>`;
+  $('#mvr').onclick=()=>vizRun(g);VZ={g,S,tok};ro('');
+  const keep={pts:S.pts,lines:S.lines,band:S.band};S.pts=[];S.lines=[];
+  await anim(1500,k=>{S.prog=k*k*(3-2*k);vzDraw(S)},tok);if(tok!==vzTok)return;S.prog=1;
+  const f=S.fs[0].f,[a,b]=S.x,P=(x,y,c)=>[x,y,0,c];
+  if(g.tan!=null&&!g.ch){const x0=g.tan,y0=f(x0),m=numD(f,x0),h0=Math.max(0.3,(b-x0)*0.55);
+    await anim(2600,k=>{const h=Math.max(0.002,h0*Math.pow(1-k,2.2)),y1=f(x0+h),ms=(y1-y0)/h;S.lines=[[...lineThrough(x0,y0,ms,a,b),'#ff9aa2',[],2.5]];S.pts=[P(x0,y0,'#fff'),P(x0+h,y1,'#ff9aa2')];vzDraw(S);ro(`${tx('h='+fmt(h))} &nbsp; שיפוע המיתר: <span style="color:#ff9aa2">${fmt(ms)}</span>`)},tok);
+    if(tok!==vzTok)return;S.lines=[[...lineThrough(x0,y0,m,a,b),'#ffffff',[],2.5]];S.pts=[P(x0,y0,'#fff')];vzDraw(S);ro(`המיתר נהיה המשיק. שיפוע המשיק: ${tx("f'("+fmt(x0)+")="+fmt(m))}`)}
+  else if(g.ch&&g.tan!=null){const[p,q]=g.ch,mc=(f(q)-f(p))/(q-p);S.lines=[[...lineThrough(p,f(p),mc,a,b),'#ff9aa2',[7,5],2]];
+    await anim(2600,k=>{const x=p+(g.tan-p)*k*k*(3-2*k)+(k<1?1e-3:0),m=numD(f,x);S.lines=[S.lines[0],[...lineThrough(x,f(x),m,a,b),'#ffffff',[],2.5]];S.pts=[P(p,f(p),'#ff9aa2'),P(q,f(q),'#ff9aa2'),P(x,f(x),'#fff')];vzDraw(S);ro(`שיפוע המשיק: <b>${fmt(m)}</b> &nbsp; שיפוע המיתר: <span style="color:#ff9aa2">${fmt(mc)}</span>`)},tok);
+    if(tok!==vzTok)return;ro(`ב-${tx('x='+fmt(g.tan))} המשיק מקביל למיתר: אותו שיפוע ${fmt(mc)}`)}
+  else if(g.ch){const[p,q]=g.ch,mc=(f(q)-f(p))/(q-p);await anim(1200,k=>{const xe=p+(q-p)*k;S.lines=[[p,f(p),xe,f(p)+mc*(xe-p),'#ff9aa2',[7,5],2.5]];S.pts=[P(p,f(p),'#ff9aa2'),P(xe,f(p)+mc*(xe-p),'#ff9aa2')];vzDraw(S)},tok);ro('הקו הוורוד הוא המיתר בין שתי הנקודות')}
+  else if(g.band){const[L_,e]=g.band;await anim(2200,k=>{S.band=[L_,e*(3-2*k)];vzDraw(S);ro(`${tx('\\varepsilon='+fmt(e*(3-2*k)))} &nbsp; הרצועה מצטמצמת, והגרף נשאר בתוכה ליד הנקודה`)},tok)}
+  else if(g.seq){const[n0,n1]=g.seq;for(let n=n0;n<=n1&&tok===vzTok;n++){S.pts.push(P(n,f(n),'#ffe066'));vzDraw(S);ro(`${tx('n='+n)} &nbsp; ${tx('a_n='+fmt(f(n)))}`);await anim(330,()=>{},tok)}}
+  else if(!g.p||!g.p.length){const xa=a+(b-a)*.12,xb=a+(b-a)*.88;await anim(3400,k=>{const u=k<.5?k*2:2-k*2,x=xa+(xb-xa)*u*u*(3-2*u),y=f(x);S.pts=Number.isFinite(y)?[P(x,y,'#fff')]:[];vzDraw(S);ro(`${tx('x='+fmt(x))} &nbsp; ${tx('f(x)='+fmt(y))}`)},tok);S.pts=[]}
+  if(tok!==vzTok)return;S.pts=S.pts.concat(keep.pts.filter(q=>!S.pts.some(z=>z[0]===q[0]&&z[1]===q[1])));if(!(g.tan!=null&&!g.ch)&&!(g.ch&&g.tan!=null)&&!g.ch)S.lines=keep.lines;S.band=g.band;vzDraw(S);VZ.ready=true;if(VZ.pend!=null)vizStep(VZ.pend)}
+function vizStep(k){if(!VZ||!VZ.g.s)return;if(!VZ.ready){VZ.pend=k;return}let ov=null;for(let i=0;i<=k;i++)if(VZ.g.s[i])ov=Object.assign(ov||{},VZ.g.s[i]);if(!ov)return;const g={...VZ.g,...ov};let S;try{S=vzSpec(g)}catch(e){return}S.prog=1;vzTok++;VZ.S=S;vzDraw(S);if(ov.note)ro(r(ov.note))}
 function openK(k){if(!D[k])return;MK=k;const[n,j]=k.split('-').map(Number),s=LL(n).s[j];
-  $('#mtag').textContent=s[0]+' · הרצאה '+n;$('#mtitle').innerHTML=r(s[1]);$('#mst').innerHTML=r(s[2]);$('#mq').innerHTML=r(D[k].q);gotBtn();
+  $('#mtag').textContent=s[0]+' · הרצאה '+n;$('#mtitle').innerHTML=r(s[1]);$('#mst').innerHTML=r(s[2]);$('#mq').innerHTML=rB(D[k].q);gotBtn();
   $('#mprev').disabled=!D[n+'-'+(j-1)];$('#mnext').disabled=!D[n+'-'+(j+1)];
   const m=$('#mod');if(m.hidden){m.hidden=false;document.body.style.overflow='hidden';$('#mx').focus()}m.scrollTop=0;
   vizRun(D[k].g);play()}

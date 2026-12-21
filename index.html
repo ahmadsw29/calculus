@@ -24,6 +24,7 @@ input,select,textarea{font:16px Assistant,sans-serif;color:var(--ink);background
 .chip{display:inline-block;font-size:14px;padding:2px 10px;border-radius:99px;background:var(--grid);color:var(--mut);margin:2px}
 .mut{color:var(--mut)}.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mlead{display:block;text-align:right;margin:2px 0 4px}.mlead .katex{font-size:1.1em}
 </style>
 </head>
 <body>
@@ -401,7 +402,10 @@ const LL=n=>L.find(l=>l.n===n);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hasK=typeof katex!=='undefined';
 const tx=(t,d)=>hasK?katex.renderToString(t,{throwOnError:false,displayMode:!!d}):esc(t);
-const r=s=>String(s).split(/(\$[^$]+\$)/).map(p=>p.length>2&&p[0]==='$'?tx(p.slice(1,-1)):esc(p)).join('');
+/* RTL-safe text: formula opening a sentence ("$A$: text") gets its own line; "$A$: $B$" becomes one formula */
+const prep=s=>{s=String(s);let lead=null;s=s.replace(/\$([^$]+)\$\s*:\s*\$([^$]+)\$/g,(m,a,b)=>'$'+a+'\\;:\\;'+b+'$');
+  const m=s.match(/^\s*\$([^$]+)\$\s*:\s+(?=[^\s$])/);if(m){lead=m[1];s=s.slice(m[0].length)}return{lead,s}};
+const r=s=>{const P=prep(s);return(P.lead?`<span class="mlead">${tx(P.lead)}</span>`:'')+P.s.split(/(\$[^$]+\$)/).map(p=>p.length>2&&p[0]==='$'?tx(p.slice(1,-1)):esc(p)).join('')};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)};
 
@@ -902,7 +906,7 @@ function undMeter(n){const el=$('#lund');if(!el)return;const t=LL(n).s.length,u=
 let MK=null,runId=0,paused=false,spd=2,mAnim=null;
 const sleep=ms=>new Promise(res=>setTimeout(res,ms));
 async function wait(ms,id){let left=ms;while(left>0){if(id!==runId)throw 'stop';if(paused){await sleep(80);continue}const t=Math.min(30,left);await sleep(t);left-=t}if(id!==runId)throw 'stop'}
-async function typeIn(el,s,id){const parts=String(s).split(/(\$[^$]+\$)/).filter(Boolean);const car=document.createElement('span');car.className='caret';el.appendChild(car);
+async function typeIn(el,s,id){const P=prep(s);if(P.lead){const ld=document.createElement('span');ld.className='mlead pop';ld.innerHTML=tx(P.lead);el.appendChild(ld);await wait(300/spd,id)}const parts=P.s.split(/(\$[^$]+\$)/).filter(Boolean);const car=document.createElement('span');car.className='caret';el.appendChild(car);
   for(const p of parts){if(p.length>2&&p[0]==='$'){const m=document.createElement('span');m.className='pop';m.innerHTML=tx(p.slice(1,-1));el.insertBefore(m,car);await wait(260/spd,id)}
     else{const t=document.createTextNode('');el.insertBefore(t,car);for(let i=0;i<p.length;i+=spd){t.data=p.slice(0,i+spd);await wait(26,id)}}}
   car.remove()}

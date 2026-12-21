@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדו״א 1 — מרכז למידה</title>
+<meta name="claude:search" content="A Hebrew study hub for TAU Calculus 1B (lectures 9–20): functions, limits, continuity, derivatives, extrema, L'Hospital, Taylor polynomials and indefinite integrals. Each lecture has summary cards with animated step-by-step beginner explanations and graphs, a worked example, a quiz and flashcards, plus an exam mode, spaced repetition, a formula sheet and calculators for graphing, derivatives with steps, limits, Taylor polynomials and partial-fraction integrals. Graph-paper look with a blue hero animating a secant turning into a tangent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#0f1216);--ink:light-dark(#16181d,#e9ebef);--mut:light-dark(#5a606c,#a4aab6);--grid:light-dark(#eceef3,#161b22);--card:light-dark(#fff,#161a20);--line:light-dark(#dcdfe6,#2a303a);--blue:light-dark(#1d4ed8,#86a2ff);--band:light-dark(#1d4ed8,#14285e);--red:light-dark(#d92d3a,#ff7a82);--hl:light-dark(#ffe58a,#5e4f0f);--ok:light-dark(#11804a,#4cc38a);--okbg:light-dark(#e3f6ec,#123526);--badbg:light-dark(#fde8ea,#3d1519)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.6 Assistant,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.1;margin:0 0 .4em}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,.btn{font:600 16px Assistant,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--blue)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--blue);border-color:var(--blue);color:#fff}.pri:hover{filter:brightness(1.08)}
+input,select,textarea{font:16px Assistant,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.06em;display:inline-block;white-space:nowrap;text-indent:0}.katex-display>.katex{display:block}.ltr{direction:ltr;text-align:left}
+.chip{display:inline-block;font-size:14px;padding:2px 10px;border-radius:99px;background:var(--grid);color:var(--mut);margin:2px}
+.mut{color:var(--mut)}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+#top .wrap{display:flex;align-items:center;gap:10px;min-height:62px;flex-wrap:wrap;padding-block:6px}
+#brand{font:800 20px Rubik,sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+#brand b{background:var(--blue);color:#fff;border-radius:8px;padding:0 8px;font-size:17px}
+#nav{display:flex;gap:2px;flex-wrap:wrap;flex:1}
+#nav a{color:var(--mut);text-decoration:none;padding:8px 11px;border-radius:8px;font-weight:600;min-height:40px;display:flex;align-items:center}
+#nav a:hover{color:var(--ink);background:var(--grid)}#nav a.on{color:var(--blue);background:var(--grid)}
+#sbox{position:relative;width:200px}#sbox input{width:100%}
+#sres{position:absolute;top:100%;inset-inline:0;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;z-index:30;min-width:280px;box-shadow:0 10px 30px #0002}
+#sres a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none}#sres a:hover,#sres a:focus{background:var(--grid)}
+#timer{font-variant-numeric:tabular-nums;min-width:92px}
+@media(max-width:760px){#sbox{width:100%;order:9}#nav{order:8;flex-basis:100%}}
+</style>
+<header id="top"><div class="wrap">
+  <a id="brand" href="#home"><b dir="ltr">f′(x)</b> חדו״א 1</a>
+  <nav id="nav">
+    <a href="#home" data-n="home">בית</a>
+    <a href="#tools" data-n="tools">מחשבונים</a>
+    <a href="#exam" data-n="exam">מבחן</a>
+    <a href="#cards" data-n="cards">כרטיסיות</a>
+    <a href="#sheet" data-n="sheet">דף נוסחאות</a>
+    <a href="#mistakes" data-n="mistakes">הטעויות שלי</a>
+  </nav>
+  <div id="sbox"><input id="q" type="search" placeholder="חיפוש: לופיטל, רציפות…" aria-label="חיפוש בחומר" autocomplete="off"><div id="sres" hidden></div></div>
+  <button id="timer" title="טיימר ריכוז 25 דקות">▶ 25:00</button>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section data-v="home">
+<style>
+#hero{background:var(--band);color:#fff}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;padding-block:34px 38px;align-items:center}
+#hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.05}
+#hero p{color:#dbe4ff;max-width:52ch;margin:0 0 18px}
+#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+#stats div{background:#ffffff1a;border-radius:12px;padding:10px 14px}
+#stats b{display:block;font:800 30px Rubik,sans-serif;color:#fff}#stats span{color:#dbe4ff;font-size:15px}
+#hero .pri{background:#ffe066;border-color:#ffe066;color:#1a1a1a}
+#hero .btn:not(.pri){background:transparent;color:#fff;border-color:#ffffff66}
+#viz{background:#ffffff12;border:1px solid #ffffff33;border-radius:16px;padding:12px}
+#cv{width:100%;height:340px;display:block;border-radius:10px}
+#vctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
+.mat{display:inline-grid;grid-template-columns:repeat(2,64px);gap:6px;padding:4px 12px;border-inline:2px solid #fff;border-radius:12px;direction:ltr}
+.mat input{width:64px;text-align:center;background:#ffffff1f;border-color:#ffffff44;color:#fff;min-height:40px;padding:6px}
+#vinfo{font-size:15px;color:#dbe4ff;flex:1;min-width:180px}
+#pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#pre button{min-height:38px;padding:4px 12px;font-size:15px;background:transparent;color:#fff;border-color:#ffffff55}#pre button.on{border-color:#ffe066;background:#ffffff22}
+#vctl .hr{display:flex;align-items:center;gap:8px;color:#dbe4ff;flex:1;min-width:150px}#vctl input[type=range]{flex:1;min-height:0;padding:0;accent-color:#ffe066}
+#vinfo{margin-top:8px}#cv{touch-action:none;cursor:crosshair}
+@media(max-width:860px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#cv{height:300px}}
+</style>
+<div id="hero"><div class="wrap">
+  <div>
+    <h1>חדו״א 1 — מרכז למידה</h1>
+    <p>הרצאות 9–20 של ד״ר לודה מרקוס-אפשטיין: פונקציות, גבולות, רציפות, נגזרות, טיילור ואינטגרלים. לכל הרצאה סיכום שאפשר ללחוץ עליו להסבר מונפש, דוגמה פתורה, חידון וכרטיסיות. יש גם מבחן תרגול, דף נוסחאות ומחשבונים שמראים את הדרך.</p>
+    <div id="stats">
+      <div><b id="st1">0/12</b><span>הרצאות שסימנת כנלמדו</span></div>
+      <div><b id="st2">0</b><span>כרטיסיות לחזרה היום</span></div>
+      <div><b id="st3">—</b><span>ציון אחרון במבחן</span></div>
+      <div><b id="st4">0</b><span>ימי למידה ברצף</span></div>
+    </div>
+    <a class="btn pri" id="cont" href="#l1">המשך ללמוד</a>
+    <a class="btn" href="#exam">מבחן תרגול</a>
+  </div>
+  <div id="viz">
+    <canvas id="cv" aria-label="המחשה: המיתר הופך למשיק כאשר h שואף לאפס"></canvas>
+    <div id="vctl">
+      <button class="pri" id="hplay">▶ h → 0</button>
+      <label class="hr">$x_0$<input type="range" id="hx" min="-2.95" max="2.95" step="0.01" value="1" aria-label="הנקודה x0"></label>
+      <label class="hr">$h$<input type="range" id="hh" min="0.001" max="2" step="0.001" value="1.5" aria-label="המרחק h"></label>
+    </div>
+    <div id="vinfo"></div>
+    <div id="pre"></div>
+  </div>
+</div></div>
+
+<style>
+#lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin:18px 0 40px}
+.lc{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);transition:transform .15s}
+.lc:hover{transform:translateY(-2px);border-color:var(--blue)}
+.lc .no{font:800 15px Rubik,sans-serif;color:var(--blue)}.lc h3{font-size:18px;margin:0}
+.bar{height:8px;border-radius:9px;background:var(--grid);overflow:hidden;margin-top:auto}.bar i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.lc.done{border-color:var(--ok)}.lc.done .no::after{content:" ✓ נלמד";color:var(--ok)}
+.lc small{color:var(--mut)}
+#weak{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+</style>
+<div class="wrap" style="padding-top:34px">
+  <h2>ההרצאות</h2>
+  <p class="mut" style="margin:0">הפס מראה את הציון הכי טוב שלך בחידון של ההרצאה.</p>
+  <div id="lgrid"></div>
+  <div class="card" style="margin-bottom:48px"><h3>נקודות לחיזוק</h3><div id="weak" class="mut">אחרי שתפתור כמה חידונים, יופיעו כאן ההרצאות שבהן הציון שלך הכי נמוך.</div></div>
+</div>
+</section>
+
+<!-- LECTURE -->
+<section data-v="lec">
+<style>
+#lh{background:var(--band);color:#fff;padding:30px 0}
+#lh h1{font-size:clamp(28px,4.5vw,46px)}#lh .chip{background:#ffffff22;color:#fff}
+#lh .btn{background:transparent;color:#fff;border-color:#ffffff66}#lh .btn.pri{background:#ffe066;color:#1a1a1a;border-color:#ffe066}
+.sec{margin:34px 0}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.sitem .tag{font:700 13px Assistant,sans-serif;padding:1px 9px;border-radius:99px;background:var(--hl);color:light-dark(#4a3b00,#ffe9a6)}
+.sitem h3{font-size:18px;margin:8px 0 4px}
+.steps li{margin:8px 0}.steps li.hid{display:none}
+#lnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:40px 0 60px}
+#notes{width:100%;min-height:120px;resize:vertical}
+</style>
+<div id="lh"><div class="wrap">
+  <div id="lno" style="font:800 16px Rubik,sans-serif;color:#ffe066"></div>
+  <h1 id="lt"></h1>
+  <div id="lk"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+    <button class="btn pri" id="ldone"></button>
+    <a class="btn" href="#lquiz" id="toquiz">לחידון</a>
+    <button class="btn" id="ltool" hidden>פתח מחשבון מתאים</button>
+  </div>
+</div></div>
+<div class="wrap">
+  <div class="sec"><h2>סיכום ההרצאה</h2><div class="sgrid" id="ls"></div></div>
+  <div class="sec card"><h2>דוגמה פתורה</h2><div id="lx"></div></div>
+  <div class="sec" id="lquiz"><h2>חידון</h2><p class="mut" id="lqs"></p><div id="lq"></div></div>
+  <div class="sec"><h2>כרטיסיות</h2><p class="mut" style="margin-top:0">לחץ על כרטיס כדי להפוך אותו. החזרה המרווחת על כל הכרטיסיות נמצאת בעמוד <a href="#cards">כרטיסיות</a>.</p><div class="sgrid" id="lf"></div></div>
+  <div class="sec card"><h3>ההערות שלי להרצאה</h3><textarea id="notes" placeholder="מה היה קשה? מה לשאול בתרגול?"></textarea><small class="mut" id="nsaved"></small></div>
+  <div id="lnav"></div>
+</div>
+</section>
+
+<!-- shared quiz + flip styles -->
+<style>
+.qz{margin-bottom:12px}.qz .qq{font-size:17px;line-height:1.85}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:12px}
+.opts button{min-height:52px;justify-content:center;text-align:center;font-weight:400}
+.opts button.ok{border:2px solid var(--ok)!important;background:var(--okbg)!important}
+.opts button.bad{border:2px solid var(--red)!important;background:var(--badbg)!important}
+.opts button.ok::before{content:"✓ ";color:var(--ok);font-weight:700}.opts button.bad::before{content:"✗ ";color:var(--red);font-weight:700}
+.fb{margin-top:10px;font-size:16px}.fb b.y{color:var(--ok)}.fb b.n{color:var(--red)}
+.flip{cursor:pointer;min-height:150px;display:flex;flex-direction:column;justify-content:center;text-align:center;border-style:dashed}
+.flip .bk{display:none;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.flip.open .bk{display:block}.flip.open{border-style:solid;border-color:var(--blue)}
+.flip .fr{font-weight:600}
+</style>
+
+<!-- TOOLS -->
+<section data-v="tools">
+<style>
+.ph{padding:34px 0 10px}
+#ttabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 18px}#ttabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tool textarea{width:100%;min-height:120px;font:16px ui-monospace,Menlo,monospace;direction:ltr;text-align:left}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:760px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.out{margin-top:14px;min-height:60px}.out .stp{border-top:1px dashed var(--line);padding:10px 0}
+.out .res{background:var(--hl);color:light-dark(#2b2300,#fff3c4);border-radius:10px;padding:10px 14px;margin:8px 0;display:inline-block}
+.err{color:var(--red);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row label{display:flex;flex-direction:column;font-size:15px;color:var(--mut);gap:4px}.row input{width:120px}
+.tcv{width:100%;height:360px;display:block;margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.row label.wide{flex:1;min-width:220px}.row label.wide input{width:100%}.row input[dir=ltr]{font-family:ui-monospace,Menlo,monospace}
+.ck2{flex-direction:row!important;align-items:center;gap:8px!important;min-height:44px}.ck2 input{width:20px!important;height:20px;min-height:0}
+.hr2{flex-direction:row!important;align-items:center;gap:10px!important;width:100%;max-width:480px}.hr2 input{flex:1;width:auto!important;min-height:0;padding:0;accent-color:var(--blue)}
+.exs{margin-top:12px;font-size:15px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.exs button{min-height:36px;padding:2px 10px;font-size:15px;font-weight:400;direction:ltr}
+.lt{border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums;direction:ltr}.lt td,.lt th{border:1px solid var(--line);padding:4px 12px;text-align:center}.lt th{background:var(--grid)}
+code{background:var(--grid);padding:1px 6px;border-radius:6px;font-size:15px}
+@media(max-width:760px){.tcv{height:290px}}
+</style>
+<div class="wrap">
+  <div class="ph"><h2>מחשבונים</h2><p class="mut" style="margin:0">כותבים פונקציות כמו במחשבון: <code dir="ltr">x^2</code>, <code dir="ltr">2x</code>, <code dir="ltr">sin(x)</code>, <code dir="ltr">exp(x)</code> או <code dir="ltr">e^x</code>, <code dir="ltr">ln(x)</code>, <code dir="ltr">sqrt(x)</code>, <code dir="ltr">abs(x)</code>, <code dir="ltr">arctan(x)</code>, <code dir="ltr">floor(x)</code> (ערך שלם), <code dir="ltr">pi</code>. פונקציה מפוצלת: <code dir="ltr">pw(x&lt;1, x^2, 3-x)</code>.</p></div>
+  <div id="ttabs">
+    <button data-t="graph" class="on">גרף וחקירה</button><button data-t="deriv">נגזרת עם שלבים</button><button data-t="limit">גבולות</button><button data-t="taylor">פולינום טיילור</button><button data-t="integ">אינטגרלים</button>
+  </div>
+
+  <div class="tool card" data-t="graph">
+    <div class="row">
+      <label class="wide">$f(x)=$<input id="gF" value="x^3-3x" dir="ltr" autocomplete="off" spellcheck="false"></label>
+      <label>פונקציה נוספת<input id="gG" value="" dir="ltr" placeholder="לא חובה" autocomplete="off" spellcheck="false"></label>
+      <label>ועוד אחת<input id="gH" value="" dir="ltr" placeholder="לא חובה" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label>x מינימום<input id="gA" value="-3" inputmode="decimal" dir="ltr"></label>
+      <label>x מקסימום<input id="gB" value="3" inputmode="decimal" dir="ltr"></label>
+      <label>משיק בנקודה<input id="gT" value="" inputmode="decimal" dir="ltr" placeholder="למשל 2"></label>
+      <label class="ck2"><input type="checkbox" id="gD" checked> להציג גם את $f'$</label>
+      <button class="pri" id="gGo">צייר וחקור</button>
+    </div>
+    <div class="exs">דוגמאות: <button data-ex="gr|x^3-3x">x³−3x</button><button data-ex="gr|x^4-2x^2">x⁴−2x²</button><button data-ex="gr|x*exp(-x)">xe⁻ˣ</button><button data-ex="gr|(x^2+1)/(x-1)">(x²+1)/(x−1)</button><button data-ex="gr|sin(x)/x">sin x / x</button><button data-ex="gr|x^2*ln(x)">x² ln x</button></div>
+    <canvas id="gcv" class="tcv" aria-label="גרף הפונקציה"></canvas>
+    <div class="out" id="oGr"></div>
+  </div>
+
+  <div class="tool card" data-t="deriv" hidden>
+    <div class="row">
+      <label class="wide">$f(x)=$<input id="dF" value="x^2*sin(x)" dir="ltr" autocomplete="off" spellcheck="false"></label>
+      <label class="ck2"><input type="checkbox" id="dS"> גם נגזרת שנייה</label>
+      <button class="pri" id="dGo">גזור</button>
+    </div>
+    <div class="exs">דוגמאות: <button data-ex="de|exp(2x)/(x^2+1)">מנה</button><button data-ex="de|sin(x^2)">שרשרת</button><button data-ex="de|(3x^2+1)^5">חזקה</button><button data-ex="de|x^x">xˣ</button><button data-ex="de|arctan(x)">arctan</button><button data-ex="de|ln(cos(x))">ln cos x</button></div>
+    <div class="out" id="oDe"></div>
+  </div>
+
+  <div class="tool card" data-t="limit" hidden>
+    <div class="row">
+      <label class="wide">$f(x)=$<input id="lF" value="sin(x)/x" dir="ltr" autocomplete="off" spellcheck="false"></label>
+      <label>$x\to$<input id="lA" value="0" dir="ltr" placeholder="0, 2, inf, -inf"></label>
+      <button class="pri" id="lGo">חשב</button>
+    </div>
+    <div class="exs">דוגמאות: <button data-ex="li|(1-cos(x))/x^2|0">(1−cos x)/x²</button><button data-ex="li|(1+2/x)^x|inf">(1+2/x)ˣ</button><button data-ex="li|floor(x)|2">[x] ב-2</button><button data-ex="li|1/x|0">1/x</button><button data-ex="li|sqrt(x^2+x)-x|inf">√(x²+x)−x</button><button data-ex="li|x*ln(x)|0">x ln x</button></div>
+    <div class="out" id="oLi"></div>
+  </div>
+
+  <div class="tool card" data-t="taylor" hidden>
+    <div class="row">
+      <label class="wide">$f(x)=$<input id="tF" value="cos(x)" dir="ltr" autocomplete="off" spellcheck="false"></label>
+      <label>$x_0=$<input id="tX" value="0" dir="ltr"></label>
+      <label>שגיאה בנקודה<input id="tE" value="1" inputmode="decimal" dir="ltr"></label>
+      <button class="pri" id="tGo">חשב</button>
+    </div>
+    <div class="row" style="margin-top:10px"><label class="hr2">סדר $n$ = <b id="tNv">4</b><input type="range" id="tN" min="0" max="12" value="4"></label></div>
+    <div class="exs">דוגמאות: <button data-ex="ta|exp(x)|0">eˣ</button><button data-ex="ta|sin(x)|0">sin x</button><button data-ex="ta|ln(1+x)|0">ln(1+x)</button><button data-ex="ta|1/(1-x)|0">1/(1−x)</button><button data-ex="ta|sqrt(x)|4">√x סביב 4</button></div>
+    <div class="out" id="oTa"></div>
+  </div>
+
+  <div class="tool card" data-t="integ" hidden>
+    <h3>פונקציה רציונלית: חילוק, שברים חלקיים ואינטגרל</h3>
+    <div class="row">
+      <label class="wide">מונה $P(x)$<input id="iP" value="x+5" dir="ltr" autocomplete="off" spellcheck="false"></label>
+      <label class="wide">מכנה $Q(x)$<input id="iQ" value="(x-1)(x+2)" dir="ltr" autocomplete="off" spellcheck="false"></label>
+      <button class="pri" id="iGo">חשב</button>
+    </div>
+    <div class="exs">דוגמאות: <button data-ex="in|1|x^2-1">1/(x²−1)</button><button data-ex="in|1|x^2+2x+5">1/(x²+2x+5)</button><button data-ex="in|x|x^2+2x+5">x/(x²+2x+5)</button><button data-ex="in|x^3|x^2-1">x³/(x²−1)</button><button data-ex="in|1|(x-1)^2(x+1)">(x−1)²(x+1)</button><button data-ex="in|1|(x^2+1)^2">(x²+1)²</button></div>
+    <div class="out" id="oIn"></div>
+    <h3 style="margin-top:26px;border-top:1px solid var(--line);padding-top:18px">בדיקת פונקציה קדומה</h3>
+    <p class="mut" style="margin-top:0">פתרת אינטגרל בעצמך? הכלי גוזר את התשובה שלך ובודק אם יוצאת $f$.</p>
+    <div class="row">
+      <label class="wide">$f(x)=$<input id="cf" value="x*cos(x)" dir="ltr" autocomplete="off" spellcheck="false"></label>
+      <label class="wide">התשובה שלך $F(x)=$<input id="cF" value="x*sin(x)+cos(x)" dir="ltr" autocomplete="off" spellcheck="false"></label>
+      <button class="pri" id="cGo">בדוק</button>
+    </div>
+    <div class="out" id="oCk"></div>
+  </div>
+  <div style="height:60px"></div>
+</div>
+</section>
+
+<!-- EXAM -->
+<section data-v="exam">
+<style>
+#exSet .lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;margin:12px 0}
+#exSet label.ck{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:8px;background:var(--grid);cursor:pointer;min-height:44px}
+#exSet input[type=checkbox]{width:20px;height:20px;min-height:0}
+#exBar{height:10px;background:var(--grid);border-radius:9px;overflow:hidden;margin:10px 0}#exBar i{display:block;height:100%;background:var(--blue)}
+#exHead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
+#exClock{font-variant-numeric:tabular-nums}
+.big{font:800 64px Rubik,sans-serif;color:var(--blue);line-height:1}
+.hist{display:flex;gap:6px;align-items:end;height:90px;margin-top:10px}.hist i{flex:1;max-width:28px;background:var(--blue);border-radius:4px 4px 0 0;min-height:3px}
+</style>
+<div class="wrap">
+  <div class="ph"><h2>מבחן תרגול</h2><p class="mut" style="margin:0">שאלות מעורבבות מההרצאות שתבחר. כל תשובה שגויה נשמרת ברשימת <a href="#mistakes">הטעויות שלך</a>.</p></div>
+  <div class="card" id="exSet">
+    <div class="row" style="justify-content:space-between"><b>אילו הרצאות?</b><span><button id="exAll">הכול</button> <button id="exNone">כלום</button></span></div>
+    <div class="lst" id="exL"></div>
+    <div class="row">
+      <label>מספר שאלות<select id="exN"><option>10</option><option selected>15</option><option>20</option><option value="999">כל השאלות</option></select></label>
+      <label class="ck" style="flex-direction:row;background:none"><input type="checkbox" id="exT" checked> עם שעון (90 שניות לשאלה)</label>
+      <button class="pri" id="exGo">התחל מבחן</button>
+    </div>
+    <div id="exHist"></div>
+  </div>
+  <div class="card" id="exRun" hidden>
+    <div id="exHead"><span id="exPos"></span><span id="exClock"></span></div>
+    <div id="exBar"><i></i></div>
+    <div id="exQ"></div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="pri" id="exNext" hidden>לשאלה הבאה</button><button id="exStop">סיים עכשיו</button></div>
+  </div>
+  <div id="exEnd" hidden></div>
+  <div style="height:60px"></div>
+</div>
+</section>
+
+<!-- CARDS -->
+<section data-v="cards">
+<style>
+#fcBox{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}
+#fcBox div{background:var(--grid);border-radius:10px;padding:8px;text-align:center;font-size:14px;color:var(--mut)}#fcBox b{display:block;font:800 24px Rubik,sans-serif;color:var(--ink)}
+#fcCard{min-height:240px;font-size:20px}
+#fcBtns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+</style>
+<div class="wrap">
+  <div class="ph"><h2>כרטיסיות בחזרה מרווחת</h2><p class="mut" style="margin:0">כרטיס שענית עליו "ידעתי" עולה קופסה, ויחזור אחרי 1, 3, 7 ואז 14 ימים. כרטיס שענית עליו "לא ידעתי" חוזר לקופסה 1 ויופיע שוב היום. אפשר גם במקלדת: רווח הופך את הכרטיס, 1 = לא ידעתי, 2 = ידעתי.</p></div>
+  <div class="row"><label>הרצאה<select id="fcL"></select></label><label>מצב<select id="fcM"><option value="due">רק מה שמגיע היום</option><option value="all">כל הכרטיסים</option></select></label><button class="pri" id="fcGo">התחל</button></div>
+  <div id="fcBox"></div>
+  <div class="card flip" id="fcCard" tabindex="0"><div class="mut">בחר הרצאה ולחץ על "התחל".</div></div>
+  <div id="fcBtns" hidden><button id="fcNo">1 · לא ידעתי</button><button class="pri" id="fcYes">2 · ידעתי</button></div>
+  <p class="mut" id="fcLeft" style="text-align:center"></p>
+  <div style="height:60px"></div>
+</div>
+</section>
+
+<!-- SHEET -->
+<section data-v="sheet">
+<style>#shF{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}#shF input{flex:1;min-width:200px}.shL{margin:26px 0 10px;font-size:22px}</style>
+<div class="wrap">
+  <div class="ph"><h2>דף נוסחאות</h2><p class="mut" style="margin:0">כל ההגדרות, המשפטים והשיטות מכל ההרצאות, במקום אחד. אפשר לסנן לפי סוג או לפי מילה.</p></div>
+  <div id="shF"><input id="shQ" type="search" placeholder="סינון…" aria-label="סינון דף הנוסחאות"><select id="shT"><option value="">כל הסוגים</option><option>הגדרה</option><option>משפט</option><option>שיטה</option><option>נוסחה</option></select></div>
+  <div id="shO"></div><div style="height:60px"></div>
+</div>
+</section>
+
+<!-- MISTAKES -->
+<section data-v="mistakes">
+<div class="wrap">
+  <div class="ph"><h2>הטעויות שלי</h2><p class="mut" style="margin:0">כל שאלה שטעית בה, בחידון או במבחן, מגיעה לכאן. אם תענה עליה נכון בניסיון הראשון, היא תצא מהרשימה.</p></div>
+  <div id="miO" style="margin-top:16px"></div><div style="height:60px"></div>
+</div>
+</section>
+</main>
+
+<style>
+#mod{position:fixed;inset:0;z-index:60;background:#0008;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
+#mbox{background:var(--bg);border-radius:18px;max-width:860px;width:100%;box-shadow:0 20px 60px #0006;overflow:hidden;animation:min .25s ease-out}
+@keyframes min{from{transform:translateY(16px);opacity:0}}
+#mhead{background:var(--band);color:#fff;padding:18px 22px;position:relative}#mhead h2{font-size:clamp(22px,3.4vw,30px);margin:8px 0 6px;padding-inline-end:48px}
+#mhead .tag{font:700 13px Assistant,sans-serif;padding:1px 9px;border-radius:99px;background:#ffe066;color:#3a2f00}
+#mx{position:absolute;top:12px;inset-inline-end:12px;background:transparent;color:#fff;border-color:#ffffff55;width:44px;padding:0;font-size:20px}
+#mst{color:#e4ebff;font-size:17px}
+#mprog{height:6px;background:#ffffff26;border-radius:9px;margin-top:14px;overflow:hidden}#mprog i{display:block;height:100%;width:0;background:#ffe066;transition:width .4s}
+#mbody{padding:18px 22px 6px}
+.mblk{margin:0 0 16px}.mblk h3{font-size:17px;color:var(--blue);margin:0 0 6px}
+#mint{background:var(--hl);color:light-dark(#2b2300,#fff3c4);border-radius:12px;padding:12px 16px;min-height:52px;font-size:17px}
+#mvz{background:var(--band);border-radius:14px;padding:10px;color:#dbe4ff;font-size:14px}#mcv{width:100%;height:240px;display:block}
+#mq{font-weight:600;font-size:17px;line-height:1.9}
+#msteps{list-style:none;padding:0;margin:8px 0 0;counter-reset:s}
+#msteps li{counter-increment:s;position:relative;padding:10px 14px;padding-inline-start:46px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin:8px 0;min-height:48px;line-height:1.9;animation:min .25s ease-out}
+#msteps li::before{content:counter(s);position:absolute;inset-inline-start:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font:700 14px/24px Rubik,sans-serif;text-align:center}
+#msteps li.cur{border-color:var(--blue)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--blue);vertical-align:-3px;margin-inline-start:2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pop{display:inline-block;animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.6);opacity:0}}
+#mctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 22px;border-top:1px solid var(--line)}
+#mctl select{min-height:40px;padding:4px 8px}
+#mfoot{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;padding:12px 22px 20px}
+#mgot.pulse{animation:pulse 1.2s ease-in-out 3}@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--ok) 30%,transparent)}}
+#mgot.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.sitem[data-k]{cursor:pointer;transition:border-color .15s,transform .15s}.sitem[data-k]:hover{border-color:var(--blue);transform:translateY(-2px)}
+.sitem .more{display:block;margin-top:10px;color:var(--blue);font-weight:600;font-size:15px}
+.sitem.und{border-color:var(--ok)}.sitem.und .more::after{content:" · ✓ הבנתי";color:var(--ok)}
+#msteps li,#mq,#mst,#mint,.sitem>div,.qz .qq{overflow-x:auto;overflow-y:hidden}
+#mtk{border:2px solid var(--ok);background:var(--okbg);border-radius:12px;padding:12px 16px;font-weight:600;font-size:17px;overflow-x:auto}
+#lund{margin-top:12px;max-width:420px}#lund .bar{background:#ffffff33}#lund .bar i{background:#ffe066}#lund small{color:#dbe4ff}
+</style>
+<div id="mod" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle"><div id="mbox">
+  <div id="mhead"><span class="tag" id="mtag"></span><h2 id="mtitle"></h2><div id="mst"></div><button id="mx" aria-label="סגור">✕</button><div id="mprog"><i></i></div></div>
+  <div id="mbody">
+    <div class="mblk"><h3>הרעיון במילים פשוטות</h3><div id="mint"></div></div>
+    <div class="mblk" id="mvzw"><div id="mvz"><canvas id="mcv" aria-label="גרף מונפש של הדוגמה"></canvas><div id="mvzc"></div></div></div>
+    <div class="mblk"><h3>דוגמה, צעד אחרי צעד</h3><div id="mq"></div><ol id="msteps"></ol></div>
+    <div class="mblk" id="mtkw" hidden><h3>הכלל לזכור</h3><div id="mtk"></div></div>
+  </div>
+  <div id="mctl"><button class="pri" id="mplay">⏸ השהה</button><button id="mall">הצג הכול</button><button id="mre">↻ מההתחלה</button><label class="mut" style="display:flex;gap:6px;align-items:center">מהירות<select id="mspd"><option value="1">איטי</option><option value="2" selected>רגיל</option><option value="5">מהיר</option></select></label></div>
+  <div id="mfoot"><button id="mprev">→ הקודם</button><button id="mgot">✓ הבנתי</button><button id="mnext">הבא ←</button></div>
+</div></div>
+
+<div id="toast" role="status" aria-live="polite" style="position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:50" hidden></div>
+<footer class="wrap mut" style="font-size:14px;padding:20px;border-top:1px solid var(--line)">החומר כאן מבוסס על קובצי ההרצאות 9–20 של הקורס (0509-1746). אם יש הבדל בסימונים, הסימונים של המרצה קובעים. המחשבונים נותנים הערכה ועזרה, לא הוכחה. ההתקדמות שלך נשמרת אוטומטית<span id="sync"></span>.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script src="deep.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LL=n=>L.find(l=>l.n===n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hasK=typeof katex!=='undefined';
+const tx=(t,d)=>hasK?katex.renderToString(t,{throwOnError:false,displayMode:!!d}):esc(t);
+const r=s=>String(s).split(/(\$[^$]+\$)/).map(p=>p.length>2&&p[0]==='$'?tx(p.slice(1,-1)):esc(p)).join('');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)};
+
+/* ---------- questions & cards index ---------- */
+const QS=[],FC=[];
+L.forEach((l,i)=>{l.q.forEach((q,j)=>QS.push({id:(l.n)+'-'+j,l:l.n,q:q[0],o:q[1],e:q[2]}));l.f.forEach((f,j)=>FC.push({id:(l.n)+'-'+j,l:l.n,a:f[0],b:f[1]}))});
+const QI=Object.fromEntries(QS.map(q=>[q.id,q]));
+
+/* ---------- state ---------- */
+const KEY='calc-study-v1';
+const blank=()=>({v:1,t:0,done:{},best:{},cards:{},mis:[],notes:{},days:[],exams:[],last:0,und:{}});
+let S=blank();
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S=Object.assign(blank(),j)}catch(e){}
+const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+let dbRef=null,saveT=null,writing=false,pend=false;
+function save(){S.t=Date.now();const d=today();if(!S.days.includes(d)){S.days.push(d);if(S.days.length>400)S.days.shift()}
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  clearTimeout(saveT);saveT=setTimeout(push,1200);renderStats()}
+async function push(){if(!dbRef)return;if(writing){pend=true;return}writing=true;try{await dbRef.set(JSON.parse(JSON.stringify(S)))}catch(e){}writing=false;if(pend){pend=false;push()}}
+(async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db');const us=await claude.use('user');if(!db||!us)return;const id=await us.id();if(!id)return;
+  const ref=db.doc('data/users/'+id+'/progress');const sn=await ref.get();const cached=sn.metadata&&sn.metadata.fromCache;
+  if(sn.exists){const d=sn.data();if(d&&d.v===1&&d.t>S.t){S=Object.assign(blank(),JSON.parse(JSON.stringify(d)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}route()}}
+  dbRef=ref;$('#sync').textContent=' ומסונכרנת בין המכשירים שלך';
+  if(!cached&&S.t>0&&(!sn.exists||(sn.data()||{}).t<S.t))push()}catch(e){}})();
+
+/* ---------- SRS ---------- */
+const IV=[0,0,1,3,7,14];
+const cst=id=>S.cards[id]||{b:0,d:0};
+const isDue=id=>cst(id).d<=today();
+function grade(id,ok){const c=cst(id);const b=ok?Math.min(5,Math.max(2,c.b+1)):1;S.cards[id]={b,d:today()+(ok?IV[b]:0)};save()}
+const dueCount=()=>FC.filter(c=>isDue(c.id)).length;
+function streak(){const s=new Set(S.days);let d=today();if(!s.has(d))d--;let n=0;while(s.has(d)){n++;d--}return n}
+
+/* ---------- stats ---------- */
+function renderStats(){const dn=Object.values(S.done).filter(Boolean).length;$('#st1').textContent=dn+'/'+L.length;$('#st2').textContent=dueCount();
+  const ex=S.exams[S.exams.length-1];$('#st3').textContent=ex?ex.s+'%':'—';$('#st4').textContent=streak();
+  const nx=S.last||((L.find(l=>!S.done[l.n])||L[0]).n)||1;$('#cont').href='#l'+nx;$('#cont').textContent='המשך: הרצאה '+nx}
+
+/* ---------- home ---------- */
+function renderHome(){
+  $('#lgrid').innerHTML=L.map((l,i)=>{const n=l.n,b=S.best[n];return `<a class="card lc${S.done[n]?' done':''}" href="#l${n}"><span class="no">הרצאה ${n}</span><h3>${esc(l.t)}</h3><div>${l.k.map(k=>`<span class="chip">${esc(k)}</span>`).join('')}</div><small>${b==null?'עוד לא פתרת את החידון':'ציון הכי טוב בחידון: '+b+'%'} · הבנת ${undN(n)}/${l.s.length}</small><div class="bar"><i style="width:${b||0}%"></i></div></a>`}).join('');
+  const tried=L.map((l,i)=>({n:l.n,b:S.best[l.n]})).filter(x=>x.b!=null).sort((a,b)=>a.b-b.b).slice(0,4);
+  if(tried.length)$('#weak').innerHTML=tried.map(x=>`<a class="btn" href="#l${x.n}">הרצאה ${x.n} · ${x.b}%</a>`).join('')+(S.mis.length?`<a class="btn pri" href="#mistakes">לתרגל ${S.mis.length} טעויות</a>`:'');
+  renderStats()}
+
+/* ---------- quiz widget ---------- */
+function quizItem(q,onAns){const d=document.createElement('div');d.className='card qz';let first=true;
+  d.innerHTML=`<div class="qq">${r(q.q)}</div><div class="opts"></div><div class="fb"></div>`;
+  const ob=d.querySelector('.opts'),fb=d.querySelector('.fb');
+  const build=()=>{ob.innerHTML='';fb.innerHTML='';let done=false;
+    shuf(q.o.map((t,j)=>({t,ok:j===0}))).forEach(op=>{const b=document.createElement('button');b.innerHTML=r(op.t);if(op.ok)b.dataset.ok=1;
+      b.onclick=()=>{if(done)return;done=true;if(!op.ok)b.classList.add('bad');ob.querySelector('[data-ok]').classList.add('ok');
+        fb.innerHTML=`<b class="${op.ok?'y':'n'}">${op.ok?'נכון.':'לא נכון. התשובה הנכונה מסומנת בירוק.'}</b> ${r(q.e)} <div style="margin-top:8px"><button class="rt">נסה שוב</button></div>`;
+        fb.querySelector('.rt').onclick=build;if(first){first=false;onAns&&onAns(op.ok)}};ob.appendChild(b)})};
+  build();return d}
+function addMis(id,ok){const i=S.mis.indexOf(id);if(!ok&&i<0)S.mis.push(id)}
+
+/* ---------- lecture ---------- */
+let curL=1,noteT;
+function renderLec(n){curL=n;const l=LL(n);S.last=n;
+  $('#lno').textContent='הרצאה '+n+' · '+(L.indexOf(l)+1)+' מתוך '+L.length;$('#lt').textContent=l.t;$('#lk').innerHTML=l.k.map(k=>`<span class="chip">${esc(k)}</span>`).join('')+'<div id="lund"></div>';
+  const db=$('#ldone');const upd=()=>db.textContent=S.done[n]?'✓ סימנת כנלמד':'סמן כנלמד';upd();db.onclick=()=>{S.done[n]=!S.done[n];upd();save();toast(S.done[n]?'יפה! הרצאה '+n+' סומנה כנלמדה':'הסימון בוטל')};
+  const tb=$('#ltool');tb.hidden=!l.tool;tb.onclick=()=>{setTool(l.tool);location.hash='#tools'};
+  $('#toquiz').onclick=e=>{e.preventDefault();$('#lquiz').scrollIntoView({behavior:'smooth'})};
+  $('#ls').innerHTML=l.s.map((s,j)=>scard(n,j)).join('');undMeter(n);
+  $('#lx').innerHTML=`<p style="font-size:18px">${r(l.x.q)}</p><ol class="steps">${l.x.st.map((s,i)=>`<li class="${i?'hid':''}">${r(s)}</li>`).join('')}</ol><button class="pri" id="nx">הצג את השלב הבא</button> <button id="nxa">הצג הכול</button>`;
+  const show=all=>{const h=$$('#lx li.hid');(all?h:h.slice(0,1)).forEach(x=>x.classList.remove('hid'));if($$('#lx li.hid').length===0){$('#nx').hidden=true;$('#nxa').hidden=true}};
+  $('#nx').onclick=()=>show(false);$('#nxa').onclick=()=>show(true);
+  const qs=QS.filter(q=>q.l===n);let ans=0,good=0;const lq=$('#lq');lq.innerHTML='';
+  const sc=()=>$('#lqs').textContent=`ענית על ${ans} מתוך ${qs.length} · נכונות בניסיון הראשון: ${good}`+(S.best[n]!=null?` · השיא שלך: ${S.best[n]}%`:'');sc();
+  qs.forEach(q=>lq.appendChild(quizItem(q,ok=>{ans++;if(ok)good++;addMis(q.id,ok);if(ans===qs.length){const p=Math.round(100*good/qs.length);if(S.best[n]==null||p>S.best[n])S.best[n]=p;toast('סיימת את החידון: '+p+'%')}save();sc()})));
+  $('#lf').innerHTML=l.f.map(f=>`<div class="card flip" tabindex="0"><div class="fr">${r(f[0])}</div><div class="bk">${r(f[1])}</div></div>`).join('');
+  $$('#lf .flip').forEach(c=>{c.onclick=()=>c.classList.toggle('open');c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('open')}}});
+  const nt=$('#notes');nt.value=S.notes[n]||'';$('#nsaved').textContent='';nt.oninput=()=>{clearTimeout(noteT);noteT=setTimeout(()=>{S.notes[n]=nt.value;save();$('#nsaved').textContent='נשמר'},600)};
+  $('#lnav').innerHTML=(n>L[0].n?`<a class="btn" href="#l${n-1}">→ הרצאה ${n-1}</a>`:'<span></span>')+(n<L[L.length-1].n?`<a class="btn pri" href="#l${n+1}">הרצאה ${n+1} ←</a>`:`<a class="btn pri" href="#exam">למבחן תרגול ←</a>`);
+  save()}
+
+/* ---------- exam ---------- */
+let EX=null,exTick=null;
+function renderExamSetup(){
+  $('#exL').innerHTML=L.map((l,i)=>`<label class="ck"><input type="checkbox" value="${l.n}" checked> ${l.n}. ${esc(l.t)}</label>`).join('');
+  const h=S.exams.slice(-12);$('#exHist').innerHTML=h.length?`<h3 style="margin-top:18px">המבחנים האחרונים שלך</h3><div class="hist">${h.map(e=>`<i style="height:${Math.max(3,e.s)}%" title="${e.s}%"></i>`).join('')}</div><small class="mut">${h.map(e=>e.s+'%').join(' · ')}</small>`:'';
+  $('#exSet').hidden=false;$('#exRun').hidden=true;$('#exEnd').hidden=true}
+$('#exAll').onclick=()=>$$('#exL input').forEach(c=>c.checked=true);$('#exNone').onclick=()=>$$('#exL input').forEach(c=>c.checked=false);
+$('#exGo').onclick=()=>{const ls=$$('#exL input:checked').map(c=>+c.value);if(!ls.length){toast('בחר לפחות הרצאה אחת');return}
+  const pool=shuf(QS.filter(q=>ls.includes(q.l))).slice(0,+$('#exN').value);
+  EX={qs:pool,i:0,ok:0,wrong:[],end:$('#exT').checked?Date.now()+pool.length*90e3:0};$('#exSet').hidden=true;$('#exEnd').hidden=true;$('#exRun').hidden=false;exShow();
+  clearInterval(exTick);if(EX.end)exTick=setInterval(()=>{const s=Math.max(0,Math.round((EX.end-Date.now())/1000));$('#exClock').textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s)exFinish()},500);else $('#exClock').textContent=''};
+function exShow(){const q=EX.qs[EX.i];$('#exPos').textContent=`שאלה ${EX.i+1} מתוך ${EX.qs.length} · הרצאה ${q.l}`;$('#exBar i').style.width=(100*EX.i/EX.qs.length)+'%';
+  const box=$('#exQ');box.innerHTML='';const it=quizItem(q,ok=>{if(ok)EX.ok++;else EX.wrong.push(q.id);addMis(q.id,ok);$('#exNext').hidden=false;$('#exNext').textContent=EX.i+1<EX.qs.length?'לשאלה הבאה':'לתוצאות';$('#exNext').focus()});
+  box.appendChild(it);$('#exNext').hidden=true}
+$('#exNext').onclick=()=>{EX.i++;if(EX.i>=EX.qs.length)exFinish();else exShow()};
+$('#exStop').onclick=()=>exFinish();
+function exFinish(){if(!EX)return;clearInterval(exTick);const tot=EX.qs.length;const s=Math.round(100*EX.ok/tot);
+  S.exams.push({d:today(),s,n:tot});if(S.exams.length>60)S.exams.shift();save();
+  $('#exRun').hidden=true;const e=$('#exEnd');e.hidden=false;
+  e.innerHTML=`<div class="card"><div class="big">${s}%</div><p>${EX.ok} נכונות מתוך ${tot}. ${s>=85?'מצוין, אתה מוכן.':s>=60?'כיוון טוב. עבור על הטעויות.':'כדאי לחזור על הסיכומים של ההרצאות שבהן טעית.'}</p>${EX.wrong.length?`<h3>השאלות שטעית בהן</h3>`+EX.wrong.map(id=>{const q=QI[id];return `<div class="card" style="margin:8px 0"><small class="mut">הרצאה ${q.l}</small><div>${r(q.q)}</div><div style="margin-top:6px"><b style="color:var(--ok)">התשובה:</b> ${r(q.o[0])}</div><div class="mut">${r(q.e)}</div></div>`}).join(''):''}<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="pri" id="exAgain">מבחן חדש</button><a class="btn" href="#mistakes">לתרגל את הטעויות</a></div></div>`;
+  $('#exAgain').onclick=renderExamSetup;EX=null}
+
+/* ---------- cards ---------- */
+let FQ=[],fcCur=null;
+function renderCardsSetup(){$('#fcL').innerHTML='<option value="0">כל ההרצאות</option>'+L.map((l,i)=>`<option value="${l.n}">${l.n}. ${esc(l.t)}</option>`).join('');boxes()}
+function boxes(){const c=[0,0,0,0,0];FC.forEach(f=>{const b=cst(f.id).b;c[Math.max(0,b-1)]+=b?1:0});const nw=FC.filter(f=>!cst(f.id).b).length;
+  $('#fcBox').innerHTML=`<div><b>${nw}</b>חדשים</div>`+[1,2,3,4].map(i=>`<div><b>${c[i-1]+(i===4?c[4]:0)}</b>קופסה ${i}${i===4?'+':''}</div>`).join('')}
+$('#fcGo').onclick=()=>{const l=+$('#fcL').value,m=$('#fcM').value;FQ=shuf(FC.filter(f=>(!l||f.l===l)&&(m==='all'||isDue(f.id))));if(!FQ.length){$('#fcCard').innerHTML='<div class="mut">אין כרטיסים לחזרה כרגע. אפשר לבחור "כל הכרטיסים".</div>';$('#fcBtns').hidden=true;$('#fcLeft').textContent='';return}fcNext()};
+function fcNext(){fcCur=FQ.shift();const c=$('#fcCard');if(!fcCur){c.classList.remove('open');c.innerHTML='<div><b>סיימת את הסבב!</b><div class="mut">הכרטיסים יחזרו בזמן שנקבע להם.</div></div>';$('#fcBtns').hidden=true;$('#fcLeft').textContent='';boxes();return}
+  c.classList.remove('open');c.innerHTML=`<small class="mut">הרצאה ${fcCur.l} · קופסה ${cst(fcCur.id).b||'חדש'}</small><div class="fr" style="margin-top:8px">${r(fcCur.a)}</div><div class="bk">${r(fcCur.b)}</div>`;
+  $('#fcBtns').hidden=true;$('#fcLeft').textContent='נשארו בסבב: '+(FQ.length+1)+' · לחץ על הכרטיס כדי להפוך'}
+function fcFlip(){if(!fcCur)return;$('#fcCard').classList.add('open');$('#fcBtns').hidden=false}
+function fcAns(ok){if(!fcCur||!$('#fcCard').classList.contains('open'))return;grade(fcCur.id,ok);if(!ok)FQ.push(fcCur);fcNext();boxes()}
+$('#fcCard').onclick=fcFlip;$('#fcYes').onclick=()=>fcAns(true);$('#fcNo').onclick=()=>fcAns(false);
+document.addEventListener('keydown',e=>{if(location.hash!=='#cards'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key===' '){e.preventDefault();fcFlip()}else if(e.key==='2')fcAns(true);else if(e.key==='1')fcAns(false)});
+
+/* ---------- sheet ---------- */
+function renderSheet(){const q=$('#shQ').value.trim().toLowerCase(),t=$('#shT').value;
+  $('#shO').innerHTML=L.map((l,i)=>{const it=l.s.filter(s=>(!t||s[0]===t)&&(!q||(s[1]+' '+s[2]+' '+l.t).toLowerCase().includes(q)));if(!it.length)return'';
+    return `<h3 class="shL"><a href="#l${l.n}" style="color:inherit">${l.n}. ${esc(l.t)}</a></h3><div class="sgrid">${it.map(s=>scard(l.n,l.s.indexOf(s))).join('')}</div>`}).join('')||'<p class="mut">לא נמצאו תוצאות.</p>'}
+$('#shQ').oninput=renderSheet;$('#shT').onchange=renderSheet;
+
+/* ---------- mistakes ---------- */
+function renderMis(){const o=$('#miO');o.innerHTML='';if(!S.mis.length){o.innerHTML='<div class="card"><b>אין טעויות ברשימה.</b> <span class="mut">אפשר לנסות <a href="#exam">מבחן תרגול</a>.</span></div>';return}
+  S.mis.slice().forEach(id=>{const q=QI[id];if(!q)return;const w=document.createElement('div');w.innerHTML=`<small class="mut">הרצאה ${q.l}</small>`;
+    w.appendChild(quizItem(q,ok=>{if(ok){S.mis=S.mis.filter(x=>x!==id);save();toast('יפה! השאלה הוסרה מהרשימה')}}));o.appendChild(w)})}
+
+/* ---------- search ---------- */
+const sq=$('#q'),sr=$('#sres');
+sq.oninput=()=>{const v=sq.value.trim().toLowerCase();if(v.length<2){sr.hidden=true;return}const out=[];
+  L.forEach((l,i)=>{if((l.t+' '+l.k.join(' ')).toLowerCase().includes(v))out.push([`#l${l.n}`,`הרצאה ${l.n}: ${esc(l.t)}`]);
+    l.s.forEach(s=>{if((s[1]+' '+s[2]).toLowerCase().includes(v))out.push([`#l${l.n}`,`${r(s[1])} <small class="mut">· הרצאה ${l.n}</small>`])})});
+  sr.innerHTML=out.slice(0,9).map(o=>`<a href="${o[0]}">${o[1]}</a>`).join('')||'<div class="mut" style="padding:8px">לא נמצאו תוצאות</div>';sr.hidden=false};
+sr.onclick=()=>{sr.hidden=true;sq.value=''};document.addEventListener('click',e=>{if(!$('#sbox').contains(e.target))sr.hidden=true});
+
+/* ---------- focus timer ---------- */
+let tm={left:1500,run:false,brk:false,h:null};const tb=$('#timer');
+const tShow=()=>tb.textContent=(tm.run?'⏸ ':'▶ ')+(tm.brk?'הפסקה ':'')+Math.floor(tm.left/60)+':'+String(tm.left%60).padStart(2,'0');
+tb.onclick=()=>{tm.run=!tm.run;clearInterval(tm.h);if(tm.run)tm.h=setInterval(()=>{tm.left--;if(tm.left<=0){tm.brk=!tm.brk;tm.left=tm.brk?300:1500;tm.run=false;clearInterval(tm.h);toast(tm.brk?'25 דקות ריכוז הסתיימו. זמן להפסקה של 5 דקות':'ההפסקה נגמרה. חוזרים ללמוד?');if(!tm.brk)save()}tShow()},1000);tShow()};
+
+/* ---------- router ---------- */
+function route(){const h=(location.hash||'#home').slice(1);let v='home',n=0;
+  if(/^l\d+$/.test(h)&&LL(+h.slice(1))){v='lec';n=+h.slice(1)}else if(['tools','exam','cards','sheet','mistakes'].includes(h))v=h;
+  $$('main>section').forEach(s=>s.hidden=s.dataset.v!==v);$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===v));
+  if(v==='home'){renderHome();requestAnimationFrame(draw)}else if(v==='tools'){setTool(($('#ttabs .on')||{}).dataset?.t||'graph')}else if(v==='lec')renderLec(n);else if(v==='exam'){if(!EX)renderExamSetup()}else if(v==='cards'){renderCardsSetup()}else if(v==='sheet')renderSheet();else if(v==='mistakes')renderMis();
+  window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* =================== EXPRESSION ENGINE =================== */
+const FN={sin:Math.sin,cos:Math.cos,tan:Math.tan,cot:x=>1/Math.tan(x),exp:Math.exp,ln:Math.log,log:Math.log10,sqrt:Math.sqrt,abs:Math.abs,floor:Math.floor,
+  arcsin:Math.asin,arccos:Math.acos,arctan:Math.atan,cbrt:Math.cbrt,sign:Math.sign};
+const ALIAS={asin:'arcsin',acos:'arccos',atan:'arctan',tg:'tan',ctg:'cot',arctg:'arctan',sgn:'sign'};
+const PE=m=>{const e=Error(m);e.pe=1;return e};
+function tokenize(src){
+  let s=String(src).toLowerCase().replace(/\*\*/g,'^').replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/\s+/g,' ').trim();
+  if(!s)throw PE('לא הוקלדה פונקציה');
+  const T=[];let i=0;const names=Object.keys(FN).concat(Object.keys(ALIAS),['pw']).sort((a,b)=>b.length-a.length);
+  while(i<s.length){const c=s[i];
+    if(c===' '){i++;continue}
+    if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const t=s.slice(i,j);if((t.match(/\./g)||[]).length>1||t==='.')throw PE('מספר לא תקין: '+t);T.push({t:'n',v:+t,s:t});i=j;continue}
+    if(/[a-z]/.test(c)){let j=i;while(j<s.length&&/[a-z]/.test(s[j]))j++;let w=s.slice(i,j);i=j;
+      while(w){if(w[0]==='x'){T.push({t:'x'});w=w.slice(1);continue}
+        if(w.startsWith('pi')){T.push({t:'k',k:'pi'});w=w.slice(2);continue}
+        const nm=names.find(n=>w.startsWith(n));if(nm){T.push({t:'f',f:ALIAS[nm]||nm});w=w.slice(nm.length);continue}
+        if(w[0]==='e'){T.push({t:'k',k:'e'});w=w.slice(1);continue}
+        throw PE('לא מכיר את "'+w+'". אפשר: x, pi, e, sin, cos, tan, exp, ln, sqrt, abs, arctan…')}
+      continue}
+    if(s.startsWith('<=',i)||s.startsWith('>=',i)){T.push({t:'o',o:s.slice(i,i+2)});i+=2;continue}
+    if('+-*/^(),<>|'.includes(c)){T.push({t:'o',o:c});i++;continue}
+    throw PE('תו לא מוכר: '+c)}
+  return T}
+function parse(src){const T=tokenize(src);let p=0;const pk=()=>T[p],isO=(o)=>T[p]&&T[p].t==='o'&&T[p].o===o;
+  const startsAtom=()=>{const t=T[p];return t&&(t.t==='n'||t.t==='x'||t.t==='k'||t.t==='f'||(t.t==='o'&&t.o==='('))};
+  function expr(){let a=add();if(T[p]&&T[p].t==='o'&&['<','>','<=','>='].includes(T[p].o)){const o=T[p++].o;a=['cmp',o,a,add()]}return a}
+  function add(){let a=mul();while(isO('+')||isO('-')){const o=T[p++].o;a=[o,a,mul()]}return a}
+  function mul(){let a=unary();for(;;){if(isO('*')||isO('/')){const o=T[p++].o;a=[o,a,unary()]}else if(startsAtom()){a=['*',a,pow()]}else break}return a}
+  function unary(){if(isO('-')){p++;return['neg',unary()]}if(isO('+')){p++;return unary()}return pow()}
+  function pow(){let a=atom();if(isO('^')){p++;return['^',a,unary()]}return a}
+  function atom(){const t=T[p];if(!t)throw PE('הביטוי נגמר באמצע');
+    if(t.t==='n'){p++;return['n',t.v,t.s]}
+    if(t.t==='x'){p++;return['x']}
+    if(t.t==='k'){p++;return['k',t.k]}
+    if(t.t==='f'){p++;
+      if(t.f==='pw'){if(!isO('('))throw PE('pw צריך סוגריים: pw(תנאי, ערך, ערך)');p++;const c=expr();if(!isO(','))throw PE('pw(תנאי, ערך אם כן, ערך אם לא)');p++;const a=expr();if(!isO(','))throw PE('pw(תנאי, ערך אם כן, ערך אם לא)');p++;const b=expr();if(!isO(')'))throw PE('חסר סוגר )');p++;return['pw',c,a,b]}
+      let arg;if(isO('(')){p++;arg=expr();if(!isO(')'))throw PE('חסר סוגר )');p++}
+      else{if(!startsAtom()&&!isO('-'))throw PE('אחרי '+t.f+' צריך ארגומנט');arg=isO('-')?(p++,['neg',pow()]):pow();while(startsAtom()&&T[p].t!=='f')arg=['*',arg,pow()]}
+      let node=['f',t.f,arg];if(isO('^')){p++;node=['^',node,unary()]}return node}
+    if(t.t==='o'&&t.o==='('){p++;const e=expr();if(!isO(')'))throw PE('חסר סוגר )');p++;return e}
+    if(t.t==='o'&&t.o==='|'){p++;const e=add();if(!isO('|'))throw PE('חסר | סוגר');p++;return['f','abs',e]}
+    throw PE('לא צפוי: '+(t.o||t.t))}
+  const e=expr();if(p<T.length)throw PE('לא הבנתי את החלק: '+T.slice(p).map(t=>t.s||t.o||t.f||t.k||'x').join(''));return e}
+const KV={pi:Math.PI,e:Math.E};
+function ev(n,x){switch(n[0]){case'n':return n[1];case'x':return x;case'k':return KV[n[1]];
+  case'+':return ev(n[1],x)+ev(n[2],x);case'-':return ev(n[1],x)-ev(n[2],x);case'*':return ev(n[1],x)*ev(n[2],x);case'/':return ev(n[1],x)/ev(n[2],x);
+  case'^':{const a=ev(n[1],x),b=ev(n[2],x);if(a<0&&!Number.isInteger(b)){const q=1/b;if(Number.isInteger(Math.round(q))&&Math.abs(q-Math.round(q))<1e-9&&Math.round(q)%2)return-Math.pow(-a,b)}return Math.pow(a,b)}
+  case'neg':return-ev(n[1],x);case'f':return FN[n[1]](ev(n[2],x));
+  case'pw':return ev(n[1],x)?ev(n[2],x):ev(n[3],x);
+  case'cmp':{const a=ev(n[2],x),b=ev(n[3],x);return n[1]==='<'?+(a<b):n[1]==='>'?+(a>b):n[1]==='<='?+(a<=b):+(a>=b)}}}
+const compile=src=>{const a=typeof src==='string'?parse(src):src;return x=>{const v=ev(a,x);return Number.isFinite(v)?v:NaN}};
+const hasX=n=>n[0]==='x'||(Array.isArray(n)&&n.slice(1).some(c=>Array.isArray(c)&&hasX(c)));
+const N=v=>['n',v],isN=(n,v)=>n[0]==='n'&&(v===undefined||Math.abs(n[1]-v)<1e-12),isC=n=>!hasX(n);
+const eqT=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function simp(n){if(!Array.isArray(n))return n;const t=n[0];
+  if(t==='n'||t==='x'||t==='k')return n;
+  if(t==='f'){const a=simp(n[2]);if(a[0]==='n'&&['abs','sign','floor'].includes(n[1]))return N(FN[n[1]](a[1]));if(n[1]==='ln'&&a[0]==='k'&&a[1]==='e')return N(1);if(n[1]==='ln'&&isN(a,1))return N(0);if(n[1]==='exp'&&isN(a,0))return N(1);if((n[1]==='sin'||n[1]==='tan'||n[1]==='arctan'||n[1]==='arcsin')&&isN(a,0))return N(0);if(n[1]==='cos'&&isN(a,0))return N(1);return['f',n[1],a]}
+  if(t==='pw')return['pw',n[1],simp(n[2]),simp(n[3])];
+  if(t==='cmp')return n;
+  if(t==='neg'){const a=simp(n[1]);if(a[0]==='n')return N(-a[1]);if(a[0]==='neg')return a[1];if(a[0]==='*'&&a[1][0]==='n'&&a[1][1]<0)return simp(['*',N(-a[1][1]),a[2]]);return['neg',a]}
+  let a=simp(n[1]),b=simp(n[2]);
+  if(a[0]==='n'&&b[0]==='n'&&t!=='^'){const v=t==='+'?a[1]+b[1]:t==='-'?a[1]-b[1]:t==='*'?a[1]*b[1]:b[1]?a[1]/b[1]:NaN;if(t!=='/'||Number.isInteger(v))return N(v)}
+  if((t==='+'||t==='-')&&b[0]==='n'&&(a[0]==='+'||a[0]==='-')&&a[2][0]==='n'){const v=(a[0]==='+'?a[2][1]:-a[2][1])+(t==='+'?b[1]:-b[1]);return simp(['+',a[1],N(v)])}
+  if(t==='+'){if(isN(a,0))return b;if(isN(b,0))return a;if(b[0]==='neg')return simp(['-',a,b[1]]);if(b[0]==='n'&&b[1]<0)return['-',a,N(-b[1])];if(a[0]==='neg')return simp(['-',b,a[1]]);if(eqT(a,b))return simp(['*',N(2),a]);return['+',a,b]}
+  if(t==='-'){if(isN(b,0))return a;if(isN(a,0))return simp(['neg',b]);if(b[0]==='neg')return simp(['+',a,b[1]]);if(b[0]==='n'&&b[1]<0)return['+',a,N(-b[1])];if(eqT(a,b))return N(0);return['-',a,b]}
+  if(t==='*'){if(isN(a,0)||isN(b,0))return N(0);if(isN(a,1))return b;if(isN(b,1))return a;if(isN(a,-1))return simp(['neg',b]);if(isN(b,-1))return simp(['neg',a]);
+    if(a[0]==='neg')return simp(['neg',['*',a[1],b]]);if(b[0]==='neg')return simp(['neg',['*',a,b[1]]]);if(a[0]==='n'&&a[1]<0)return simp(['neg',['*',N(-a[1]),b]]);if(b[0]==='n'&&b[1]<0)return simp(['neg',['*',a,N(-b[1])]]);
+    if(b[0]==='/'&&a[0]!=='n'&&!isN(b[1],1))return simp(['/',['*',a,b[1]],b[2]]);
+    {const rk=q=>q[0]==='n'?0:(q[0]==='x'||(q[0]==='^'&&q[1][0]==='x'&&q[2][0]==='n'))?1:2;if(rk(b)<rk(a))[a,b]=[b,a]}
+    if(a[0]==='*'&&a[1][0]==='n')return simp(['*',a[1],['*',a[2],b]]);
+    if(a[0]==='n'&&b[0]==='*'&&b[1][0]==='n')return simp(['*',N(a[1]*b[1][1]),b[2]]);
+    if(a[0]==='n'&&b[0]==='/'&&b[1][0]==='n')return simp(['/',N(a[1]*b[1][1]),b[2]]);
+    if(b[0]==='*'&&b[1][0]==='n')return simp(['*',b[1],['*',a,b[2]]]);
+    if(eqT(a,b))return['^',a,N(2)];
+    if(a[0]==='^'&&eqT(a[1],b))return simp(['^',b,['+',a[2],N(1)]]);
+    if(b[0]==='^'&&eqT(b[1],a))return simp(['^',a,['+',b[2],N(1)]]);
+    if(a[0]==='^'&&b[0]==='^'&&eqT(a[1],b[1]))return simp(['^',a[1],['+',a[2],b[2]]]);
+    if(b[0]==='/'&&isN(b[1],1))return simp(['/',a,b[2]]);
+    if(a[0]==='n'&&b[0]==='/')return simp(['/',['*',a,b[1]],b[2]]);
+    if(a[0]==='/'&&isN(a[1],1))return simp(['/',b,a[2]]);
+    return['*',a,b]}
+  if(t==='/'){if(isN(a,0))return N(0);if(a[0]==='n'&&a[1]<0)return simp(['neg',['/',N(-a[1]),b]]);
+    if(a[0]==='*'&&a[1][0]==='n'&&b[0]==='*'&&b[1][0]==='n'&&Number.isInteger(a[1][1]/b[1][1]))return simp(['/',['*',N(a[1][1]/b[1][1]),a[2]],b[2]]);
+    if(a[0]==='n'&&b[0]==='*'&&b[1][0]==='n'&&Number.isInteger(a[1]/b[1][1]))return simp(['/',N(a[1]/b[1][1]),b[2]]);
+    if(a[0]==='*'&&b[0]==='^'&&b[2][0]==='n'&&eqT(a[1],b[1]))return simp(['/',a[2],['^',b[1],N(b[2][1]-1)]]);
+    if(a[0]==='*'&&b[0]==='^'&&b[2][0]==='n'&&eqT(a[2],b[1]))return simp(['/',a[1],['^',b[1],N(b[2][1]-1)]]);if(isN(b,1))return a;if(eqT(a,b))return N(1);if(a[0]==='neg')return simp(['neg',['/',a[1],b]]);if(b[0]==='neg')return simp(['neg',['/',a,b[1]]]);
+    if(b[0]==='n'&&a[0]==='*'&&a[1][0]==='n'&&Number.isInteger(a[1][1]/b[1]))return simp(['*',N(a[1][1]/b[1]),a[2]]);
+    if(a[0]==='^'&&eqT(a[1],b))return simp(['^',b,['-',a[2],N(1)]]);
+    if(a[0]==='*'&&eqT(a[2],b))return a[1];if(a[0]==='*'&&eqT(a[1],b))return a[2];if(a[0]==='f'&&b[0]==='f'&&a[1]==='sin'&&b[1]==='cos'&&eqT(a[2],b[2]))return['f','tan',a[2]];
+    if(a[0]==='/')return simp(['/',a[1],['*',a[2],b]]);
+    return['/',a,b]}
+  if(t==='^'){if(b[0]!=='n'&&isC(b)&&!JSON.stringify(b).includes('"k"')){const v=ev(b,0),fr=Number.isFinite(v)&&frac(v,100);if(fr)b=fr[1]===1?N(fr[0]):(fr[0]<0?['neg',['/',N(-fr[0]),N(fr[1])]]:['/',N(fr[0]),N(fr[1])])}if(isN(b,0))return N(1);if(isN(b,1))return a;if(isN(a,1))return N(1);if(isN(a,0)&&b[0]==='n'&&b[1]>0)return N(0);if(a[0]==='n'&&b[0]==='n'&&Number.isInteger(b[1])&&Math.abs(b[1])<20){const v=Math.pow(a[1],b[1]);if(Number.isInteger(v))return N(v)}
+    if(a[0]==='^'&&b[0]==='n'&&a[2][0]==='n')return simp(['^',a[1],N(a[2][1]*b[1])]);
+    if(a[0]==='k'&&a[1]==='e')return['f','exp',b];
+    return['^',a,b]}
+  return[t,a,b]}
+function D_(n){switch(n[0]){case'n':case'k':return N(0);case'x':return N(1);
+  case'+':case'-':return[n[0],D_(n[1]),D_(n[2])];case'neg':return['neg',D_(n[1])];
+  case'*':{const[a,b]=[n[1],n[2]];if(isC(a))return['*',a,D_(b)];if(isC(b))return['*',D_(a),b];return['+',['*',D_(a),b],['*',a,D_(b)]]}
+  case'/':{const[a,b]=[n[1],n[2]];if(isC(b))return['/',D_(a),b];return['/',['-',['*',D_(a),b],['*',a,D_(b)]],['^',b,N(2)]]}
+  case'^':{const[a,b]=[n[1],n[2]];if(isC(b))return['*',['*',b,['^',a,['-',b,N(1)]]],D_(a)];if(isC(a))return['*',['*',n,['f','ln',a]],D_(b)];
+    return['*',n,['+',['*',D_(b),['f','ln',a]],['/',['*',b,D_(a)],a]]]}
+  case'pw':return['pw',n[1],D_(n[2]),D_(n[3])];
+  case'f':{const u=n[2],du=D_(u);let o;switch(n[1]){
+    case'sin':o=['f','cos',u];break;case'cos':o=['neg',['f','sin',u]];break;case'tan':o=['/',N(1),['^',['f','cos',u],N(2)]];break;case'cot':o=['neg',['/',N(1),['^',['f','sin',u],N(2)]]];break;
+    case'exp':o=['f','exp',u];break;case'ln':o=['/',N(1),u];break;case'log':o=['/',N(1),['*',u,['f','ln',N(10)]]];break;
+    case'sqrt':o=['/',N(1),['*',N(2),['f','sqrt',u]]];break;case'cbrt':o=['/',N(1),['*',N(3),['^',['f','cbrt',u],N(2)]]];break;
+    case'abs':o=['f','sign',u];break;case'floor':case'sign':o=N(0);break;
+    case'arcsin':o=['/',N(1),['f','sqrt',['-',N(1),['^',u,N(2)]]]];break;case'arccos':o=['neg',['/',N(1),['f','sqrt',['-',N(1),['^',u,N(2)]]]]];break;
+    case'arctan':o=['/',N(1),['+',N(1),['^',u,N(2)]]];break;default:throw PE('אין נגזרת ל-'+n[1])}
+    return u[0]==='x'?o:['*',o,du]}
+  case'cmp':return N(0)}}
+function intPoly(n){switch(n[0]){case'n':return Number.isInteger(n[1])?[n[1]]:null;case'x':return[0,1];
+  case'+':case'-':{const a=intPoly(n[1]),b=intPoly(n[2]);if(!a||!b)return null;const r=[];for(let i=0;i<Math.max(a.length,b.length);i++)r[i]=(a[i]||0)+(n[0]==='+'?1:-1)*(b[i]||0);return r}
+  case'neg':{const a=intPoly(n[1]);return a&&a.map(v=>-v)}
+  case'*':{const a=intPoly(n[1]),b=intPoly(n[2]);if(!a||!b)return null;const r=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return r}
+  case'^':{if(n[2][0]!=='n'||!Number.isInteger(n[2][1])||n[2][1]<0||n[2][1]>8)return null;const b=intPoly(n[1]);if(!b)return null;let r=[1];for(let k=0;k<n[2][1];k++){const t=Array(r.length+b.length-1).fill(0);r.forEach((x,i)=>b.forEach((y,j)=>t[i+j]+=x*y));r=t}return r}
+  default:return null}}
+function fromPoly(c){c=c.slice();while(c.length>1&&!c[c.length-1])c.pop();let r=null;for(let k=c.length-1;k>=0;k--){const v=c[k];if(!v)continue;const m=k===0?N(Math.abs(v)):(Math.abs(v)===1?(k===1?['x']:['^',['x'],N(k)]):['*',N(Math.abs(v)),k===1?['x']:['^',['x'],N(k)]]);r=r?[v<0?'-':'+',r,m]:(v<0?['neg',m]:m)}return r||N(0)}
+function pnorm(n){if(!Array.isArray(n)||n[0]==='n'||n[0]==='x'||n[0]==='k')return n;if(['+','-','*','neg','^'].includes(n[0])){const p=intPoly(n);if(p&&p.length<=9){const m=fromPoly(p);if(JSON.stringify(m).length<=JSON.stringify(n).length)return m}}return n.map((c,i)=>i&&Array.isArray(c)?pnorm(c):c)}
+const deriv=n=>{let r=simp(D_(n));for(let i=0;i<4;i++){const s=simp(pnorm(r));if(eqT(s,r))break;r=s}return r};
+/* numbers → TeX */
+function frac(v,maxD=2000,tol=1e-10){if(!Number.isFinite(v))return null;if(Number.isInteger(v))return[v,1];let h1=1,h0=0,k1=0,k0=1,b=v;for(let i=0;i<25;i++){const a=Math.floor(b);[h1,h0]=[a*h1+h0,h1];[k1,k0]=[a*k1+k0,k1];if(k1>maxD)break;if(Math.abs(v-h1/k1)<tol*Math.max(1,Math.abs(v)))return[h1,k1];b=1/(b-a);if(!Number.isFinite(b))break}return null}
+function numTex(v,tol=1e-10){const big=tol>1e-9;if(Number.isNaN(v))return'\\text{לא מוגדר}';if(!Number.isFinite(v))return v>0?'\\infty':'-\\infty';if(big&&Math.abs(v)<tol)return'0';if(big){for(const k of[1,2,3,-1,-2,0.5,-0.5]){if(Math.abs(v-Math.exp(k))<tol*Math.max(1,Math.abs(v)))return k===1?'e':'e^{'+numTex(k)+'}'}}const f=frac(v,big?60:100000,tol);if(f){const[p,q]=f;return q===1?String(p):(p<0?'-':'')+'\\frac{'+Math.abs(p)+'}{'+q+'}'}
+  const K=[[Math.PI,'\\pi'],[Math.E,'e'],[Math.SQRT2,'\\sqrt2'],[Math.sqrt(3),'\\sqrt3'],[Math.LN2,'\\ln2'],[1/Math.E,'\\frac1e']];
+  for(const[c,s]of K){const g=frac(v/c,24,Math.max(tol,1e-10));if(g&&g[1]<=24&&Math.abs(g[0])<=48){const[p,q]=g;const co=p===1?'':p===-1?'-':String(p);return q===1?co+s:(p<0?'-':'')+'\\frac{'+(Math.abs(p)===1?'':Math.abs(p))+s+'}{'+q+'}'}}
+  for(const[c,s]of[[Math.E,'e']]){for(const k of[2,3,4,5,6,-2,-3,0.5]){if(Math.abs(v-Math.pow(c,k))<Math.max(tol,1e-9)*Math.max(1,Math.abs(v)))return s+'^{'+numTex(k)+'}'}}
+  return(+v.toPrecision(big?5:6)).toString()}
+const numS=v=>Number.isFinite(v)?(+v.toPrecision(6)).toString():(Number.isNaN(v)?'לא מוגדר':v>0?'∞':'-∞');
+const PREC={'+':1,'-':1,'neg':2,'*':2,'/':3,'^':4,'cmp':0,'pw':5,'n':5,'x':5,'k':5,'f':5};
+const FT={sin:'\\sin',cos:'\\cos',tan:'\\tan',cot:'\\cot',ln:'\\ln',log:'\\log',arcsin:'\\arcsin',arccos:'\\arccos',arctan:'\\arctan',sign:'\\operatorname{sign}'};
+function tex(n){const P=(c,lim)=>{const s=tex(c);return PREC[c[0]]<lim||(c[0]==='n'&&c[1]<0&&lim>1)?'\\left('+s+'\\right)':s};
+  switch(n[0]){case'n':return numTex(n[1]);case'x':return'x';case'k':return n[1]==='pi'?'\\pi':'e';
+  case'+':return tex(n[1])+'+'+tex(n[2]);case'-':return tex(n[1])+'-'+P(n[2],2);case'neg':return'-'+P(n[1],2);
+  case'*':{const a=n[1],b=n[2];const sa=P(a,2),sb=P(b,2);const imp=(sb.startsWith('\\left(')&&!/^\\left\(-/.test(sb))||(a[0]==='n'&&b[0]!=='n'&&!(b[0]==='^'&&b[1][0]==='n'))||(a[0]!=='n'&&['x','k','f'].includes(b[0])&&a[0]!=='f')||(a[0]==='k'&&b[0]!=='n');
+    return sa+(imp?(/[a-z}]$/i.test(sa)&&/^\\/.test(sb)?' ':''):'\\cdot ')+sb}
+  case'/':return'\\frac{'+tex(n[1])+'}{'+tex(n[2])+'}';
+  case'^':{const a=n[1],b=n[2];if(b[0]==='n'&&Math.abs(b[1]-0.5)<1e-12)return'\\sqrt{'+tex(a)+'}';if(a[0]==='f'&&!['sqrt','abs','exp','floor','cbrt'].includes(a[1])&&b[0]==='n'&&b[1]>0&&Number.isInteger(b[1])){const g=a[2],sp=g[0]==='x'||(g[0]==='*'&&g[1][0]==='n'&&g[2][0]==='x');return FT[a[1]]+'^{'+tex(b)+'}'+(sp?' '+tex(g):'\\left('+tex(g)+'\\right)')}
+    return(PREC[a[0]]<5||(a[0]==='n'&&a[1]<0)||(a[0]==='f'&&a[1]!=='abs'&&a[1]!=='floor'&&a[1]!=='sqrt')?'\\left('+tex(a)+'\\right)':tex(a))+'^{'+tex(b)+'}'}
+  case'f':{const a=n[2],s=tex(a);if(n[1]==='sqrt')return'\\sqrt{'+s+'}';if(n[1]==='cbrt')return'\\sqrt[3]{'+s+'}';if(n[1]==='abs')return'\\left|'+s+'\\right|';if(n[1]==='floor')return'\\left['+s+'\\right]';if(n[1]==='exp')return'e^{'+s+'}';
+    const simple=a[0]==='x'||(a[0]==='n'&&a[1]>=0)||(a[0]==='*'&&a[1][0]==='n'&&a[2][0]==='x');return FT[n[1]]+(simple?' '+s:'\\left('+s+'\\right)')}
+  case'pw':return'\\begin{cases}'+tex(n[2])+',&'+tex(n[1])+'\\\\'+tex(n[3])+',&\\text{אחרת}\\end{cases}';
+  case'cmp':return tex(n[2])+({'<':'<','>':'>','<=':'\\le','>=':'\\ge'}[n[1]])+tex(n[3])}}
+
+/* =================== PLOTTER =================== */
+const CSS={};let cssEl=null;const css=v=>{if(CSS[v])return CSS[v];if(!cssEl){cssEl=document.createElement('i');cssEl.style.display='none';document.body.appendChild(cssEl)}cssEl.style.color='var('+v+')';return CSS[v]=getComputedStyle(cssEl).color||'#888'};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{for(const k in CSS)delete CSS[k]});
+function niceStep(r,px){const raw=r/Math.max(2,px/70),p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p}
+function autoY(fs,x0,x1){const v=[];fs.forEach(f=>{for(let i=0;i<=300;i++){const y=f(x0+(x1-x0)*i/300);if(Number.isFinite(y))v.push(y)}});if(!v.length)return[-5,5];v.sort((a,b)=>a-b);let lo=v[Math.floor(v.length*.03)],hi=v[Math.ceil(v.length*.97)-1];if(hi-lo<1e-9){lo-=1;hi+=1}const pad=(hi-lo)*.12;return[lo-pad,hi+pad]}
+/* spec: {fs:[{f,col,w,dash}], x:[a,b], y:[c,d], pts:[[x,y,open,col]], lines:[[x1,y1,x2,y2,col,dash,w]], vl:[], hl:[], band:[L,e], prog, dark} */
+function plot(cv,S){const cx=cv.getContext('2d');const w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;if(!w)return null;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=w*dpr;cv.height=h*dpr}cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,h);cx.direction='ltr';
+  const[x0,x1]=S.x,[y0,y1]=S.y||autoY(S.fs.map(f=>f.f),x0,x1);const X=x=>(x-x0)/(x1-x0)*w,Y=y=>h-(y-y0)/(y1-y0)*h;
+  const dk=S.dark,gc=dk?'rgba(255,255,255,.10)':css('--grid'),ac=dk?'rgba(255,255,255,.6)':css('--mut'),tc=dk?'#dbe4ff':css('--mut');
+  cx.lineWidth=1;cx.font='12px Assistant,sans-serif';const sx=niceStep(x1-x0,w),sy=niceStep(y1-y0,h);
+  cx.strokeStyle=gc;cx.beginPath();for(let v=Math.ceil(x0/sx)*sx;v<=x1;v+=sx){cx.moveTo(X(v),0);cx.lineTo(X(v),h)}for(let v=Math.ceil(y0/sy)*sy;v<=y1;v+=sy){cx.moveTo(0,Y(v));cx.lineTo(w,Y(v))}cx.stroke();
+  cx.strokeStyle=ac;cx.lineWidth=1.3;cx.beginPath();if(y0<0&&y1>0){cx.moveTo(0,Y(0));cx.lineTo(w,Y(0))}if(x0<0&&x1>0){cx.moveTo(X(0),0);cx.lineTo(X(0),h)}cx.stroke();
+  cx.fillStyle=tc;const ax=Math.min(h-4,Math.max(14,Y(0)+14)),ay=Math.min(w-30,Math.max(4,X(0)+4));const fl=v=>(+v.toFixed(6)).toString();
+  cx.textAlign='center';for(let v=Math.ceil(x0/sx)*sx;v<=x1;v+=sx){if(Math.abs(v)<sx/2)continue;cx.fillText(fl(v),X(v),ax)}cx.textAlign='left';for(let v=Math.ceil(y0/sy)*sy;v<=y1;v+=sy){if(Math.abs(v)<sy/2)continue;cx.fillText(fl(v),ay,Y(v)+4)}
+  const pg=S.prog==null?1:S.prog;
+  if(S.band){const[L,e]=S.band;cx.fillStyle=dk?'rgba(255,224,102,.18)':'rgba(255,200,0,.18)';cx.fillRect(0,Y(L+e),w,Y(L-e)-Y(L+e))}
+  cx.setLineDash([6,5]);cx.lineWidth=1.5;cx.strokeStyle=dk?'rgba(255,154,162,.9)':css('--red');(S.vl||[]).forEach(v=>{cx.beginPath();cx.moveTo(X(v),0);cx.lineTo(X(v),h);cx.stroke()});(S.hl||[]).forEach(v=>{cx.beginPath();cx.moveTo(0,Y(v));cx.lineTo(w,Y(v));cx.stroke()});cx.setLineDash([]);
+  const PAL=dk?['#ffe066','#ffffff','#ff9aa2','#7ee0c3']:[css('--blue'),css('--red'),css('--ok'),'#b26b00'];
+  S.fs.forEach((F,k)=>{const n=Math.max(200,Math.round(w*1.5)),xe=x0+(x1-x0)*pg;cx.strokeStyle=F.col||PAL[k%PAL.length];cx.lineWidth=F.w||(k?2.2:3);cx.setLineDash(F.dash||[]);cx.beginPath();let pen=false,py=0;
+    for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;if(x>xe)break;const y=F.f(x);if(!Number.isFinite(y)){pen=false;continue}const yy=Y(y);
+      if(pen&&(Math.abs(yy-py)>h*0.9||(F.jump&&Math.abs(yy-py)>h*0.05))){pen=false}if(!pen){cx.moveTo(X(x),yy);pen=true}else cx.lineTo(X(x),yy);py=yy}cx.stroke()});cx.setLineDash([]);
+  if(pg>=1){(S.lines||[]).forEach(l=>{cx.strokeStyle=l[4]||(dk?'#ffffff':css('--ink'));cx.lineWidth=l[6]||2;cx.setLineDash(l[5]||[]);cx.beginPath();cx.moveTo(X(l[0]),Y(l[1]));cx.lineTo(X(l[2]),Y(l[3]));cx.stroke()});cx.setLineDash([]);
+    (S.pts||[]).forEach(p=>{cx.beginPath();cx.arc(X(p[0]),Y(p[1]),5.5,0,7);cx.lineWidth=2.5;cx.strokeStyle=p[3]||PAL[0];if(p[2]){cx.fillStyle=dk?'#14285e':css('--card');cx.fill();cx.stroke()}else{cx.fillStyle=p[3]||PAL[0];cx.fill()}})}
+  return{X,Y,x0,x1,y0,y1,w,h,PAL}}
+const lineThrough=(x0,y0,m,a,b)=>[a,y0+m*(a-x0),b,y0+m*(b-x0)];
+function numD(f,x){const h=1e-5*Math.max(1,Math.abs(x));return(f(x+h)-f(x-h))/(2*h)}
+/* graph spec (from deep.js) → plot spec */
+function gSpec(g){const fs=g.f.map(s=>{const a=parse(s);return{f:compile(a),a,jump:/floor|sign|pw|abs\(x\)\/x/.test(s)}});const S={fs,x:g.x,y:g.y,dark:1,vl:g.vl,hl:g.hl,band:g.band,pts:(g.p||[]).map(p=>[p[0],p[1],p[2]]),lines:[]};
+  const f=fs[0].f,[a,b]=g.x,yr=g.y||autoY([f],a,b);S.y=yr;
+  if(g.tan!=null){const m=numD(f,g.tan);S.lines.push([...lineThrough(g.tan,f(g.tan),m,a,b),'#ffffff',[],2]);S.pts.push([g.tan,f(g.tan),0,'#ffffff'])}
+  if(g.ch){const[p,q]=g.ch,m=(f(q)-f(p))/(q-p);S.lines.push([...lineThrough(p,f(p),m,a,b),'#ff9aa2',[7,5],2]);S.pts.push([p,f(p),0,'#ff9aa2'],[q,f(q),0,'#ff9aa2'])}
+  return S}
+
+/* =================== TOOLS =================== */
+const res=t=>`<div class="res">${tx(t,true)}</div>`;
+const errH=e=>`<p class="err">${esc(e.pe?e.message:'שגיאה: '+e.message)}</p>`;
+function stepRules(n,out,depth){if(out.length>=12||depth>3)return;const tt=n[0];const d=x=>tex(deriv(x));const L_=s=>`\\left(${s}\\right)'`;
+  if(n[0]==='x'||isC(n))return;
+  if(tt==='+'||tt==='-'){out.push(['כלל הסכום: גוזרים כל מחובר בנפרד',L_(tex(n))+'='+L_(tex(n[1]))+(tt==='+'?'+':'-')+L_(tex(n[2]))]);stepRules(n[1],out,depth+1);stepRules(n[2],out,depth+1);return}
+  if(tt==='neg'){stepRules(n[1],out,depth);return}
+  if(tt==='*'){if(isC(n[1])||isC(n[2])){const c=isC(n[1])?n[1]:n[2],u=isC(n[1])?n[2]:n[1];out.push(['קבוע יוצא החוצה',L_(tex(n))+'='+tex(c)+'\\cdot'+L_(tex(u))]);stepRules(u,out,depth+1);return}
+    out.push([`כלל המכפלה: $u=${tex(n[1])}$, $v=${tex(n[2])}$`,`(uv)'=u'v+uv'=${P2(d(n[1]))}\\cdot ${P2(tex(n[2]))}+${P2(tex(n[1]))}\\cdot ${P2(d(n[2]))}`]);stepRules(n[1],out,depth+1);stepRules(n[2],out,depth+1);return}
+  if(tt==='/'){if(isC(n[2])){out.push(['חלוקה בקבוע',L_(tex(n))+'=\\frac{'+d(n[1])+'}{'+tex(n[2])+'}']);stepRules(n[1],out,depth+1);return}
+    out.push([`כלל המנה: $u=${tex(n[1])}$, $v=${tex(n[2])}$`,`\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}=\\frac{${P2(d(n[1]))}\\cdot ${P2(tex(n[2]))}-${P2(tex(n[1]))}\\cdot ${P2(d(n[2]))}}{${P2(tex(n[2]))}^2}`]);stepRules(n[1],out,depth+1);stepRules(n[2],out,depth+1);return}
+  if(tt==='^'){const[a,b]=[n[1],n[2]];if(isC(b)){if(a[0]==='x'){out.push(['כלל החזקה: $(x^n)\'=nx^{n-1}$',L_(tex(n))+'='+tex(deriv(n))]);return}
+      out.push([`חזקה + כלל השרשרת: החיצונית $\\square^{${tex(b)}}$, הפנימית $${tex(a)}$`,L_(tex(n))+'='+tex(simp(['*',b,['^',a,['-',b,N(1)]]]))+'\\cdot'+L_(tex(a))]);stepRules(a,out,depth+1);return}
+    if(isC(a)){out.push([`מעריכית: $(a^u)'=a^u\\ln a\\cdot u'$`,L_(tex(n))+'='+tex(deriv(n))]);stepRules(b,out,depth+1);return}
+    out.push([`גם הבסיס וגם המעריך תלויים ב-$x$: כותבים $${tex(n)}=e^{${tex(b)}\\ln ${P2(tex(a))}}$ וגוזרים בשרשרת`,L_(tex(n))+'='+tex(deriv(n))]);return}
+  if(tt==='f'){const u=n[2],outer=tex(deriv(['f',n[1],['x']])).replace(/x/g,'\\square');if(u[0]==='x'){out.push(['נגזרת מהטבלה',L_(tex(n))+'='+tex(deriv(n))]);return}
+    out.push([`כלל השרשרת: החיצונית $${tex(['f',n[1],['k','pi']]).replace('\\pi','\\square')}$, הפנימית $${tex(u)}$`,L_(tex(n))+'='+tex(simp(subX(deriv(['f',n[1],['x']]),u)))+'\\cdot'+L_(tex(u))]);stepRules(u,out,depth+1);return}}
+const P2=s=>/[+\-]/.test(s.replace(/^-/,'').replace(/\\frac\{[^{}]*\}\{[^{}]*\}/g,''))||s.startsWith('-')?'\\left('+s+'\\right)':s;
+function subX(n,u){if(!Array.isArray(n))return n;if(n[0]==='x')return u;return n.map((c,i)=>i&&Array.isArray(c)?subX(c,u):c)}
+
+/* ---- tool: graph & analysis ---- */
+function roots(f,a,b,n=600){const out=[];let px=a,py=f(a);for(let i=1;i<=n;i++){const x=a+(b-a)*i/n,y=f(x);if(Number.isFinite(py)&&Number.isFinite(y)){if(py===0)out.push(px);else if(py*y<0&&Math.abs(py)+Math.abs(y)<1e6){let lo=px,hi=x,fl=py;for(let k=0;k<60;k++){const m=(lo+hi)/2,fm=f(m);if(!Number.isFinite(fm))break;if(fl*fm<=0)hi=m;else{lo=m;fl=fm}}const r=(lo+hi)/2;if(Math.abs(f(r))<1e-6*(1+Math.abs(py)+Math.abs(y)))out.push(r)}}px=x;py=y}
+  return out.filter((r,i)=>!i||Math.abs(r-out[i-1])>1e-6*(b-a))}
+const gst={};
+function gRun(){const o=$('#oGr');try{const A=parse($('#gF').value),f=compile(A);const others=[$('#gG').value,$('#gH').value].filter(s=>s.trim()).map(s=>({a:parse(s)}));
+  let a=parseFloat($('#gA').value),b=parseFloat($('#gB').value);if(!(b>a))throw PE('צריך x-מינימום קטן מ-x-מקסימום');
+  const d1=deriv(A),f1=compile(d1),d2=deriv(d1),f2=compile(d2);const fs=[{f}];others.forEach(g=>fs.push({f:compile(g.a)}));if($('#gD').checked)fs.push({f:f1,dash:[7,5],col:css('--mut'),w:2});
+  const S={fs,x:[a,b],pts:[],lines:[]};S.y=autoY([f,...others.map(g=>compile(g.a))],a,b);
+  const t0=$('#gT').value.trim();let tanH='';if(t0){const x0=parseFloat(t0);if(Number.isFinite(x0)){const y0=f(x0),m=f1(x0);if(Number.isFinite(y0)&&Number.isFinite(m)){S.lines.push([...lineThrough(x0,y0,m,a,b),css('--ink'),[],2]);S.pts.push([x0,y0,0,css('--ink')]);tanH=`<p><b>המשיק ב-$x_0=${numTex(x0)}$:</b></p>`+res(`y=${numTex(y0)}${m<0?'-':'+'}${numTex(Math.abs(m))}\\left(x${x0<0?'+':'-'}${numTex(Math.abs(x0))}\\right)`)}else tanH='<p class="err">ב-'+x0+' הפונקציה או הנגזרת לא מוגדרות.</p>'}}
+  const Z=roots(f,a,b),C=roots(f1,a,b),I=roots(f2,a,b).filter(x=>{const e=(b-a)*1e-3;const l=f2(x-e),r=f2(x+e);return l*r<0});
+  const kind=x=>{const e=(b-a)*1e-3,l=f1(x-e),r=f1(x+e);return l>0&&r<0?'מקסימום מקומי':l<0&&r>0?'מינימום מקומי':'בלי קיצון (אין החלפת סימן)'};
+  C.forEach(x=>S.pts.push([x,f(x),0,css('--red')]));I.forEach(x=>S.pts.push([x,f(x),1,css('--ok')]));Z.forEach(x=>S.pts.push([x,0,1]));
+  gst.S=S;plot($('#gcv'),S);
+  const segs=(pts,g)=>{const xs=[a,...pts,b];const r=[];for(let i=0;i<xs.length-1;i++){const m=(xs[i]+xs[i+1])/2,v=g(m);if(Number.isFinite(v))r.push([xs[i],xs[i+1],v])}return r};
+  const mono=segs(C,f1).map(s=>`$(${numTex(s[0])},${numTex(s[1])})$: ${s[2]>0?'עולה ↗':'יורדת ↘'}`).join(' · ');
+  const conv=segs(I,f2).map(s=>`$(${numTex(s[0])},${numTex(s[1])})$: ${s[2]>0?'קמורה ◡':'קעורה ◠'}`).join(' · ');
+  o.innerHTML=`<p><b>הנגזרת:</b></p>${res(`f'(x)=${tex(d1)}`)}${tanH}
+   <div class="stp"><b>אפסים בתחום:</b> ${Z.length?Z.map(x=>`$x\\approx ${numTex(x)}$`).join(', '):'אין'}</div>
+   <div class="stp"><b>נקודות קריטיות ($f'=0$):</b> ${C.length?C.map(x=>`$x\\approx ${numTex(x)}$ (${kind(x)}, $f=${numTex(f(x))}$)`).join('; '):'אין'}</div>
+   <div class="stp"><b>מונוטוניות:</b> ${mono||'—'}</div>
+   <div class="stp"><b>נקודות פיתול:</b> ${I.length?I.map(x=>`$x\\approx ${numTex(x)}$`).join(', '):'אין'}<br><b>קמירות:</b> ${conv||'—'}</div>
+   <p class="mut" style="font-size:15px">הנקודות נמצאות בחיפוש מספרי בתחום שבחרת, ולכן הן הערכה. אדום = נקודה קריטית, ירוק = פיתול. הקו המקווקו הוא $f'$.</p>`;renderMath(o)}catch(e){o.innerHTML=errH(e)}}
+
+/* ---- tool: derivative with steps ---- */
+function dRun(){const o=$('#oDe');try{const A=parse($('#dF').value);const st=[];stepRules(A,st,0);const d1=deriv(A);const d2=$('#dS').checked?deriv(d1):null;
+  o.innerHTML=`<p><b>הפונקציה:</b></p>${res('f(x)='+tex(A))}${st.length?'<h3 style="margin-top:14px">הדרך</h3>'+st.map((s,i)=>`<div class="stp"><b>שלב ${i+1}:</b> ${r(s[0])}<div class="scroll">${tx(s[1],true)}</div></div>`).join(''):''}
+   <p><b>התוצאה:</b></p>${res("f'(x)="+tex(d1))}${d2?'<p><b>נגזרת שנייה:</b></p>'+res("f''(x)="+tex(d2)):''}<p class="mut" style="font-size:15px">שווה לבדוק: לפעמים אפשר לפשט את התוצאה עוד, ידנית.</p>`;}catch(e){o.innerHTML=errH(e)}}
+
+/* ---- tool: limits ---- */
+function lRun(){const o=$('#oLi');try{const A=parse($('#lF').value),f=compile(A);const s=$('#lA').value.trim().toLowerCase().replace('∞','inf');let rows=[],side=[];
+  const guess=vs=>{const v=vs.filter(Number.isFinite);if(v.length<3)return{t:null};const n=v.length,a=v[n-1],b=v[n-2],c=v[n-3];
+    if(Math.abs(a)>1e4&&Math.abs(a)>Math.abs(b)*2.5&&Math.abs(b)>Math.abs(c)*2.5&&Math.sign(a)===Math.sign(b))return{t:a>0?'\\infty':'-\\infty',v:a>0?Infinity:-Infinity};
+    let bi=-1,bd=Infinity;for(let k=1;k<n-1;k++){const d=Math.abs(v[k+1]-v[k])+Math.abs(v[k]-v[k-1]);if(d<bd){bd=d;bi=k}}const x=v[bi+1];
+    if(bi>0&&bd<2e-4*(1+Math.abs(x))){const t=numTex(x,1e-5);return{t,v:x}}return{t:null}};
+  let H='';
+  if(/^[+-]?inf/.test(s)){const sg=s.startsWith('-')?-1:1;const xs=[1,2,3,4,5,6,7,8].map(k=>sg*Math.pow(10,k));const vs=xs.map(f);
+    H=`<table class="lt"><tr><th>$x$</th><th>$f(x)$</th></tr>${xs.map((x,i)=>`<tr><td>${(sg<0?'-':'')+'10^'+(i+1)}</td><td>${numS(vs[i])}</td></tr>`).join('')}</table>`;const g=guess(vs);
+    H+=g.t?res(`\\lim_{x\\to${sg<0?'-':''}\\infty}${tex(A)}\\approx ${g.t}`):'<p><b>הערכים לא מתייצבים</b> — כנראה שאין גבול (למשל תנודה).</p>'}
+  else{const a=s==='pi'?Math.PI:s==='e'?Math.E:Number(compile(parse(s||'0'))(0));if(!Number.isFinite(a))throw PE('הנקודה צריכה להיות מספר, pi, inf או ‎-inf');
+    const ks=[1,2,3,4,5,6,7],R=ks.map(k=>f(a+Math.pow(10,-k))),Lf=ks.map(k=>f(a-Math.pow(10,-k)));
+    H=`<table class="lt"><tr><th>$h$</th><th>$f(a+h)$ (מימין)</th><th>$f(a-h)$ (משמאל)</th></tr>${ks.map((k,i)=>`<tr><td>10^-${k}</td><td>${numS(R[i])}</td><td>${numS(Lf[i])}</td></tr>`).join('')}</table>`;
+    const gr=guess(R),gl=guess(Lf);const nR=R.every(v=>!Number.isFinite(v)),nL=Lf.every(v=>!Number.isFinite(v));
+    if(nR!==nL){const g=nL?gr:gl,sd=nL?'+':'-';H+=`<div class="stp">הפונקציה מוגדרת רק ${nL?'מימין':'משמאל'} לנקודה, ולכן בודקים גבול חד-צדדי.</div>`+(g.t?res(`\\lim_{x\\to${numTex(a)}^{${sd}}}${tex(A)}\\approx ${g.t}`):'<p><b>הערכים לא מתייצבים</b> — כנראה שאין גבול.</p>');const span=Math.max(1,Math.abs(a)*.5);gst.L={fs:[{f,jump:1}],x:nL?[a-span*.2,a+span*2]:[a-span*2,a+span*.2],pts:[],vl:[a]}}
+    else{H+=`<div class="stp">מימין: ${gr.t?tx('\\approx '+gr.t):'לא מתייצב'} · משמאל: ${gl.t?tx('\\approx '+gl.t):'לא מתייצב'} · ערך בנקודה: ${tx(numTex(f(a)))}</div>`;
+    if(gr.t&&gl.t&&(gr.v===gl.v||Math.abs(gr.v-gl.v)<1e-4*(1+Math.abs(gr.v))))H+=res(`\\lim_{x\\to${numTex(a)}}${tex(A)}\\approx ${gr.t}`)+(Number.isFinite(f(a))&&Math.abs(f(a)-gr.v)<1e-6*(1+Math.abs(gr.v))?'<p>הגבול שווה לערך בנקודה, ולכן הפונקציה (כנראה) <b>רציפה</b> שם.</p>':Number.isFinite(gr.v)?'<p>הגבול קיים, אבל שונה מהערך בנקודה או שהיא לא מוגדרת שם: <b>אי-רציפות סליקה</b>.</p>':'');
+    else if(gr.t&&gl.t)H+=`<p><b>הגבולות החד-צדדיים שונים</b> — אין גבול רגיל.${Number.isFinite(gr.v)&&Number.isFinite(gl.v)?' זו נקודת קפיצה.':' יש גבול חד-צדדי אינסופי: אי-רציפות עיקרית, וכנראה אסימפטוטה אנכית.'}</p>`;
+    else H+='<p><b>לפחות צד אחד לא מתייצב</b> — כנראה אין גבול (תנודה), ואי-רציפות עיקרית.</p>';
+    const span=Math.max(1,Math.abs(a)*.5);gst.L={fs:[{f,jump:1}],x:[a-span*2,a+span*2],pts:[],vl:[a]}}}
+  if(/^[+-]?inf/.test(s)){const sg=s.startsWith('-')?-1:1;gst.L={fs:[{f}],x:sg>0?[0,60]:[-60,0],pts:[]}}
+  o.innerHTML=H+'<canvas id="lcv" class="tcv"></canvas><p class="mut" style="font-size:15px">זו הערכה מספרית — היא עוזרת לנחש את התשובה, אבל לא מחליפה הוכחה. ליד אפס יכולות להיות שגיאות עיגול.</p>';renderMath(o);plot($('#lcv'),gst.L)}catch(e){o.innerHTML=errH(e)}}
+
+/* ---- tool: Taylor ---- */
+const fact=k=>{let r=1;for(let i=2;i<=k;i++)r*=i;return r};
+function tRun(anim){const o=$('#oTa');try{const A=parse($('#tF').value),f=compile(A);const x0=Number(compile(parse($('#tX').value||'0'))(0)),n=Math.min(12,Math.max(0,parseInt($('#tN').value)||0));
+  if(!Number.isFinite(x0))throw PE('נקודת הפיתוח צריכה להיות מספר');const cs=[];let d=A;
+  for(let k=0;k<=n;k++){const v=compile(d)(x0);if(!Number.isFinite(v))throw PE(`הנגזרת מסדר ${k} לא מוגדרת ב-${x0}, ולכן אין פולינום טיילור שם`);cs.push(v/fact(k));if(k<n){d=deriv(d);if(JSON.stringify(d).length>20000)throw PE('הנגזרות מסתבכות מדי. נסה סדר קטן יותר.')}}
+  const xm=x0===0?'x':`\\left(x${x0<0?'+':'-'}${numTex(Math.abs(x0))}\\right)`;let T='';cs.forEach((c,k)=>{if(Math.abs(c)<1e-12)return;const ab=Math.abs(c),sg=c<0?'-':(T?'+':'');const co=k&&Math.abs(ab-1)<1e-12?'':numTex(ab);T+=sg+(k===0?numTex(ab):(co.startsWith('\\frac')?co:co)+xm+(k>1?'^{'+k+'}':''))});if(!T)T='0';
+  const Tn=x=>cs.reduce((s,c,k)=>s+c*Math.pow(x-x0,k),0);const xe=parseFloat($('#tE').value);
+  const span=Math.max(3,Math.abs(x0)*.8);const S={fs:[{f},{f:Tn,dash:[8,5]}],x:[x0-span,x0+span],pts:[[x0,f(x0),0]]};S.y=autoY([f],S.x[0],S.x[1]);gst.T=S;
+  o.innerHTML=`<p><b>פולינום טיילור מסדר ${n} סביב $x_0=${numTex(x0)}$:</b></p>${res('T_{'+n+'}(x)='+T)}<div class="stp mut" style="font-size:15px">המקדמים: ${cs.map((c,k)=>`$\\frac{f^{(${k})}(x_0)}{${k}!}=${numTex(c)}$`).join(' · ')}</div>${Number.isFinite(xe)?`<div class="stp">ב-$x=${numTex(xe)}$: $f=${numS(f(xe))}$, $T_{${n}}=${numS(Tn(xe))}$, השגיאה $|R_{${n}}|\\approx ${numS(Math.abs(f(xe)-Tn(xe)))}$</div>`:''}<canvas id="tcv" class="tcv"></canvas><p class="mut" style="font-size:15px">כחול = $f$, אדום מקווקו = $T_{${n}}$. שנה את הסדר וראה איך הקירוב משתפר ליד $x_0$.</p>`;renderMath(o);plot($('#tcv'),S)}catch(e){o.innerHTML=errH(e)}}
+
+/* ---- tool: rational integrals (exact fractions) ---- */
+const gcdB=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a};
+class Q{constructor(n,d=1n){if(d===0n)throw PE('חלוקה באפס');if(d<0n){n=-n;d=-d}const g=gcdB(n,d)||1n;this.n=n/g;this.d=d/g}
+  add(o){return new Q(this.n*o.d+o.n*this.d,this.d*o.d)}sub(o){return new Q(this.n*o.d-o.n*this.d,this.d*o.d)}mul(o){return new Q(this.n*o.n,this.d*o.d)}div(o){if(o.n===0n)throw PE('חלוקה באפס');return new Q(this.n*o.d,this.d*o.n)}
+  neg(){return new Q(-this.n,this.d)}z(){return this.n===0n}num(){return Number(this.n)/Number(this.d)}
+  tex(){if(this.d===1n)return this.n.toString();const a=this.n<0n?-this.n:this.n;return(this.n<0n?'-':'')+'\\frac{'+a+'}{'+this.d+'}'}}
+const Q0=new Q(0n),Q1=new Q(1n),qs=s=>{const[a,b='']=String(s).split('.');return new Q(BigInt(a||'0')*10n**BigInt(b.length)+BigInt(b||'0'),10n**BigInt(b.length))};
+const pTrim=p=>{p=p.slice();while(p.length>1&&p[p.length-1].z())p.pop();return p},pDeg=p=>pTrim(p).length-1;
+const pAdd=(a,b)=>pTrim(Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]||Q0).add(b[i]||Q0)));
+const pMul=(a,b)=>{const r=Array(a.length+b.length-1).fill(Q0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]=r[i+j].add(x.mul(y))));return pTrim(r)};
+const pSc=(a,c)=>pTrim(a.map(x=>x.mul(c)));
+function pDiv(a,b){a=pTrim(a);b=pTrim(b);const db=b.length-1;let r=a.slice();const q=Array(Math.max(1,a.length-db)).fill(Q0);for(let k=r.length-1;k>=db;k--){const c=r[k].div(b[db]);q[k-db]=c;for(let j=0;j<=db;j++)r[k-db+j]=r[k-db+j].sub(c.mul(b[j]))}return[pTrim(q),pTrim(r.slice(0,Math.max(1,db)))]}
+function polyOf(n){switch(n[0]){case'n':return[qs(n[2]||String(n[1]))];case'x':return[Q0,Q1];case'+':return pAdd(polyOf(n[1]),polyOf(n[2]));case'-':return pAdd(polyOf(n[1]),pSc(polyOf(n[2]),new Q(-1n)));
+  case'neg':return pSc(polyOf(n[1]),new Q(-1n));case'*':return pMul(polyOf(n[1]),polyOf(n[2]));case'^':{if(n[2][0]!=='n'||!Number.isInteger(n[2][1])||n[2][1]<0||n[2][1]>30)throw PE('בפולינום מותרות רק חזקות שלמות אי-שליליות');let r=[Q1];const b=polyOf(n[1]);for(let i=0;i<n[2][1];i++)r=pMul(r,b);return r}
+  case'/':{const d=polyOf(n[2]);if(pDeg(d)>0)throw PE('המונה והמכנה צריכים להיות פולינומים (אפשר לכתוב אותם בנפרד)');return pSc(polyOf(n[1]),Q1.div(d[0]))}
+  default:throw PE('צריך פולינום, למשל x^3-2x+1 או (x-1)^2(x^2+1)')}}
+const pEv=(p,x)=>p.reduceRight((s,c)=>s.mul(x).add(c),Q0);
+function pTex(p,v='x'){let s='';for(let k=p.length-1;k>=0;k--){const c=p[k];if(c.z())continue;const neg=c.n<0n,a=neg?c.neg():c;const one=a.n===1n&&a.d===1n;s+=(neg?'-':s?'+':'')+(k===0?a.tex():(one?'':a.tex())+v+(k>1?'^{'+k+'}':''))}return s||'0'}
+function divisors(n){n=n<0n?-n:n;if(n>10n**12n)throw PE('המקדמים גדולים מדי');const r=[];for(let d=1n;d*d<=n;d++)if(n%d===0n){r.push(d);if(d*d!==n)r.push(n/d)}return r}
+function factor(Qp){let p=pTrim(Qp);const lead=p[p.length-1];p=pSc(p,Q1.div(lead));const fs=[];
+  let z=0;while(p.length>1&&p[0].z()){p=p.slice(1);z++}if(z)fs.push({r:Q0,m:z});
+  for(;;){if(pDeg(p)<1)break;let L=1n;p.forEach(c=>{L=L/gcdB(L,c.d)*c.d});const ip=p.map(c=>c.n*(L/c.d));const a0=ip[0],an=ip[ip.length-1];let found=null;
+    if(a0!==0n){for(const P of divisors(a0)){for(const Qd of divisors(an)){for(const s of[1n,-1n]){const c=new Q(s*P,Qd);if(pEv(p,c).z()){found=c;break}}if(found)break}if(found)break}}
+    if(!found)break;let m=0;while(pDeg(p)>=1&&pEv(p,found).z()){p=pDiv(p,[found.neg(),Q1])[0];m++}fs.push({r:found,m})}
+  const rest=pTrim(p),dr=pDeg(rest);if(dr===0)return{lead,fs,qs:[]};
+  if(dr===2){const[c,b]=rest;if(b.mul(b).sub(c.mul(new Q(4n))).n>=0n)throw PE('במכנה יש גורם ריבועי עם שורשים לא רציונליים. הכלי תומך רק בשורשים רציונליים ובגורמים ריבועיים בלי שורשים ממשיים.');return{lead,fs,qs:[{q:rest,m:1}]}}
+  if(dr===4){const a3=rest[3],a2=rest[2],b=a3.div(new Q(2n)),c=a2.sub(b.mul(b)).div(new Q(2n)),q=[c,b,Q1],sq=pMul(q,q);if(sq.every((x,i)=>x.sub(rest[i]||Q0).z())&&b.mul(b).sub(c.mul(new Q(4n))).n<0n)return{lead,fs,qs:[{q,m:2}]}}
+  throw PE('לא הצלחתי לפרק את המכנה. נסה מכנה שמתפרק לגורמים לינאריים עם שורשים רציונליים ולגורמים ריבועיים בלי שורשים.')}
+function solveQ(M){const m=M.length,n=M[0].length-1;const A=M.map(r=>r.slice());let row=0;const piv=[];for(let c=0;c<n&&row<m;c++){let p=row;while(p<m&&A[p][c].z())p++;if(p===m)continue;[A[p],A[row]]=[A[row],A[p]];const iv=Q1.div(A[row][c]);A[row]=A[row].map(x=>x.mul(iv));for(let i=0;i<m;i++)if(i!==row&&!A[i][c].z()){const f=A[i][c];A[i]=A[i].map((x,j)=>x.sub(f.mul(A[row][j])))}piv.push(c);row++}
+  const x=Array(n).fill(Q0);piv.forEach((c,i)=>x[c]=A[i][n]);return x}
+function iRun(){const o=$('#oIn');try{const P=polyOf(parse($('#iP').value)),Qd=polyOf(parse($('#iQ').value));if(pDeg(Qd)<1)throw PE('המכנה צריך להיות ממעלה 1 לפחות');
+  let h='<p><b>האינטגרל:</b></p>'+res(`\\int\\frac{${pTex(P)}}{${pTex(Qd)}}\\,dx`);let Rm=P,T=[Q0];let step=1;const S=(t,b)=>`<div class="stp"><b>שלב ${step++}: ${t}</b>${b||''}</div>`;
+  if(pDeg(P)>=pDeg(Qd)){[T,Rm]=pDiv(P,Qd);h+=S('חילוק פולינומים, כי $\\deg P\\ge\\deg Q$',`<div class="scroll">${tx(`\\frac{${pTex(P)}}{${pTex(Qd)}}=${pTex(T)}+\\frac{${pTex(Rm)}}{${pTex(Qd)}}`,true)}</div>`)}
+  const F=factor(Qd);const facT=(F.lead.n===1n&&F.lead.d===1n?'':F.lead.tex())+F.fs.map(f=>{const b=f.r.z()?'x':`(x${f.r.n<0n?'+':'-'}${(f.r.n<0n?f.r.neg():f.r).tex()})`;return b+(f.m>1?'^{'+f.m+'}':'')}).join('')+F.qs.map(q=>'('+pTex(q.q)+')'+(q.m>1?'^{'+q.m+'}':'')).join('');
+  h+=S('פירוק המכנה לגורמים',res(`${pTex(Qd)}=${facT}`));
+  const U=[];F.fs.forEach(f=>{for(let k=1;k<=f.m;k++)U.push({t:'L',r:f.r,k})});F.qs.forEach(q=>{for(let k=1;k<=q.m;k++){U.push({t:'A',q:q.q,k});U.push({t:'B',q:q.q,k})}});
+  const lin=r=>[r.neg(),Q1],ppow=(p,k)=>{let x=[Q1];for(let i=0;i<k;i++)x=pMul(x,p);return x};const Qm=pSc(Qd,Q1.div(F.lead));
+  const basis=U.map(u=>{const fac=u.t==='L'?ppow(lin(u.r),u.k):ppow(u.q,u.k);let b=pDiv(Qm,fac)[0];if(u.t==='A')b=pMul(b,[Q0,Q1]);return b});
+  const nE=pDeg(Qd);const rhs=pSc(Rm,Q1.div(F.lead));const M=Array.from({length:nE},(_,i)=>[...basis.map(b=>b[i]||Q0),rhs[i]||Q0]);const X=solveQ(M);
+  const names='ABCDEFGHIJKLMNOP';const den=u=>u.t==='L'?(u.r.z()?'x':`x${u.r.n<0n?'+':'-'}${(u.r.n<0n?u.r.neg():u.r).tex()}`):pTex(u.q);const pw=(s,k,par)=>k>1?(par?'('+s+')':s)+'^{'+k+'}':s;
+  let form='',vals='',k=0;const terms=[];for(let i=0;i<U.length;i++){const u=U[i];if(u.t==='B')continue;if(u.t==='L'){form+=(form?'+':'')+`\\frac{${names[k]}}{${pw(den(u),u.k,1)}}`;vals+=`${names[k]}=${X[i].tex()},\\ `;terms.push({u,a:X[i]});k++}
+    else{form+=(form?'+':'')+`\\frac{${names[k]}x+${names[k+1]}}{${pw(den(u),u.k,1)}}`;vals+=`${names[k]}=${X[i].tex()},\\ ${names[k+1]}=${X[i+1].tex()},\\ `;terms.push({u,a:X[i],b:X[i+1]});k+=2}}
+  h+=S('שברים חלקיים: כותבים את הצורה הכללית',`<div class="scroll">${tx(`\\frac{${pTex(Rm)}}{${pTex(Qd)}}=${form}`,true)}</div>`);
+  h+=S('משווים מקדמים (או מציבים שורשים) ופותרים',`<div class="scroll">${tx(vals.replace(/,\\ $/,''),true)}</div>`);
+  const out=[];const coefT=(c,s)=>{if(c.z())return'';const neg=c.n<0n,a=neg?c.neg():c,one=a.n===1n&&a.d===1n;return(neg?'-':'+')+(one?'':a.tex())+s};
+  if(pDeg(T)>=0&&!(T.length===1&&T[0].z())){const IT=[Q0,...T.map((c,i)=>c.div(new Q(BigInt(i+1))))];out.push('+'+pTex(IT))}
+  let skipped=false;terms.forEach(({u,a,b})=>{if(u.t==='L'){if(a.z())return;const dd=den(u);if(u.k===1)out.push(coefT(a,`\\ln\\left|${dd}\\right|`));else{const c=a.neg().div(new Q(BigInt(u.k-1))),ab=c.n<0n?c.neg():c;out.push((c.n<0n?'-':'+')+`\\frac{${ab.n}}{${ab.d===1n?'':ab.d}${pw('('+dd+')',u.k-1,0)}}`)}}
+    else{if(u.k>2){if(!a.z()||!b.z())skipped=true;return}if(u.k===2){if(a.z()&&b.z())return;const[q0,p1]=u.q,s2=q0.sub(p1.mul(p1).div(new Q(4n))),sh=p1.div(new Q(2n));const sq=(()=>{const sn=BigInt(Math.round(Math.sqrt(Number(s2.n)))),sd=BigInt(Math.round(Math.sqrt(Number(s2.d))));return sn*sn===s2.n&&sd*sd===s2.d?new Q(sn,sd):null})();if(!sq){skipped=true;return}
+      const xs=sh.z()?'x':`x${sh.n<0n?'-':'+'}${(sh.n<0n?sh.neg():sh).tex()}`,qt=pTex(u.q),Dp=b.sub(a.mul(sh));const t1=a.neg().div(new Q(2n));if(!t1.z())out.push(coefT(t1,`\\frac{1}{${qt}}`));
+      if(!Dp.z()){const c2=Dp.div(new Q(2n).mul(s2));out.push(coefT(c2,`\\frac{${xs}}{${qt}}`));const c3=Dp.div(new Q(2n).mul(s2).mul(sq));out.push(coefT(c3,sq.n===1n&&sq.d===1n?`\\arctan\\left(${xs}\\right)`:`\\arctan\\frac{${xs}}{${sq.tex()}}`))}return}const[q0,p1]=u.q;const A_=a.div(new Q(2n));if(!A_.z())out.push(coefT(A_,`\\ln\\left(${pTex(u.q)}\\right)`));const C=b.sub(a.mul(p1).div(new Q(2n)));if(!C.z()){const s2=q0.sub(p1.mul(p1).div(new Q(4n)));const sh=p1.div(new Q(2n));const xs=sh.z()?'x':`x${sh.n<0n?'-':'+'}${(sh.n<0n?sh.neg():sh).tex()}`;
+      const sq=(()=>{const sn=BigInt(Math.round(Math.sqrt(Number(s2.n)))),sd=BigInt(Math.round(Math.sqrt(Number(s2.d))));return sn*sn===s2.n&&sd*sd===s2.d?new Q(sn,sd):null})();
+      if(sq)out.push(coefT(C.div(sq),`\\arctan\\frac{${xs}}{${sq.tex()}}`).replace('\\arctan\\frac{'+xs+'}{1}','\\arctan\\left('+xs+'\\right)'));else out.push(coefT(C,`\\frac{1}{\\sqrt{${s2.tex()}}}\\arctan\\frac{${xs}}{\\sqrt{${s2.tex()}}}`))}}});
+  let ans=out.join('').replace(/^\+/,'')||'0';h+=S('אינטגרל של כל שבר בנפרד','<p class="mut" style="margin:4px 0">$\\frac{A}{x-a}\\to A\\ln|x-a|$; $\\frac{A}{(x-a)^k}\\to-\\frac{A}{(k-1)(x-a)^{k-1}}$; במכנה ריבועי: השלמה לנגזרת המכנה ($\\ln$) והשלמה לריבוע ($\\arctan$).</p>');
+  h+='<p><b>התוצאה:</b></p>'+res(`\\int\\frac{${pTex(P)}}{${pTex(Qd)}}\\,dx=${ans}${skipped?'+\\dots':''}+c`)+(skipped?'<p class="mut">לשבר עם $(x^2+px+q)^2$ במכנה הכלי מראה רק את הפירוק. את האינטגרל שלו מחשבים בעזרת הצבה ונוסחת נסיגה.</p>':'');
+  o.innerHTML=h;renderMath(o)}catch(e){o.innerHTML=errH(e)}}
+function cRun(){const o=$('#oCk');try{const fA=parse($('#cf').value),FA=parse($('#cF').value);const dF=deriv(FA),g=compile(dF),f=compile(fA);let bad=0,n=0;for(let i=0;i<40;i++){const x=-4+8*Math.random();const a=g(x),b=f(x);if(!Number.isFinite(a)||!Number.isFinite(b))continue;n++;if(Math.abs(a-b)>1e-6*(1+Math.abs(b)))bad++}
+  if(!n)throw PE('לא מצאתי נקודות שבהן שתי הפונקציות מוגדרות');o.innerHTML=`<p>גוזרים את $F$:</p>${res("F'(x)="+tex(dF))}${bad?`<p class="err">✗ $F'\\neq f$ (בדקתי ${n} נקודות, ${bad} לא התאימו). זו לא פונקציה קדומה.</p>`:`<p style="color:var(--ok);font-weight:700">✓ $F'=f$ בכל ${n} הנקודות שבדקתי. $F$ היא פונקציה קדומה, ולכן $\\int f\\,dx=F(x)+c$.</p>`}`;renderMath(o)}catch(e){o.innerHTML=errH(e)}}
+function renderMath(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const A=[];while(w.nextNode()){const t=w.currentNode;if(t.data.includes('$')&&!t.parentElement.closest('.katex'))A.push(t)}A.forEach(t=>{const sp=document.createElement('span');sp.innerHTML=r(t.data);t.replaceWith(sp)})}
+
+$('#gGo').onclick=gRun;$('#dGo').onclick=dRun;$('#lGo').onclick=lRun;$('#tGo').onclick=()=>tRun();$('#iGo').onclick=iRun;$('#cGo').onclick=cRun;
+$$('.tool input[type=text],.tool input:not([type])').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.closest('.tool').querySelector('.pri').click()}}));
+$('#tN').oninput=()=>{$('#tNv').textContent=$('#tN').value;tRun()};
+$$('[data-ex]').forEach(b=>b.onclick=()=>{const[t,...v]=b.dataset.ex.split('|');const ids={gr:['gF'],de:['dF'],li:['lF','lA'],ta:['tF','tX'],in:['iP','iQ']}[t];ids.forEach((id,i)=>$('#'+id).value=v[i]);({gr:gRun,de:dRun,li:lRun,ta:tRun,in:iRun})[t]()});
+let toolInit=false;function initTools(){if(toolInit)return;toolInit=true;gRun();dRun();lRun();tRun();iRun()}
+new ResizeObserver(()=>{if(gst.S&&!$('#gcv').closest('[hidden]'))plot($('#gcv'),gst.S);const l=$('#lcv');if(l&&gst.L)plot(l,gst.L);const t=$('#tcv');if(t&&gst.T)plot(t,gst.T)}).observe(document.body);
+
+/* ---------- tool tabs ---------- */
+function setTool(t){$$('#ttabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.tool').forEach(p=>p.hidden=p.dataset.t!==t);initTools();requestAnimationFrame(()=>{if(t==='graph'&&gst.S)plot($('#gcv'),gst.S);if(t==='limit'&&gst.L&&$('#lcv'))plot($('#lcv'),gst.L);if(t==='taylor'&&gst.T&&$('#tcv'))plot($('#tcv'),gst.T)})}
+$$('#ttabs button').forEach(b=>b.onclick=()=>setTool(b.dataset.t));
+
+/* =================== HERO: secant → tangent =================== */
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('#cv');const HF=[["x^2","x^2",[-3,3]],["x^3-3x","x^3-3x",[-2.6,2.6]],["sin x","sin(x)",[-6.3,6.3]],["e^x","exp(x)",[-3,2.2]],["ln x","ln(x)",[0.05,6]],["√x","sqrt(x)",[0,6]]];
+let H={i:0,x0:1,h:1.5,anim:null};
+$('#pre').innerHTML=HF.map((p,i)=>`<button data-p="${i}"${i?'':' class="on"'}>${tx(tex(parse(p[1])))}</button>`).join('');
+$$('#pre button').forEach(b=>b.onclick=()=>{H.i=+b.dataset.p;$$('#pre button').forEach(x=>x.classList.toggle('on',x===b));const r=HF[H.i][2];H.x0=+((r[0]+r[1])/2+ (r[1]-r[0])*.15).toFixed(2);if(H.i===4)H.x0=1;if(H.i===5)H.x0=1;$('#hx').min=r[0]+0.05;$('#hx').max=r[1]-0.05;$('#hx').value=H.x0;draw()});
+$('#hx').oninput=()=>{H.x0=+$('#hx').value;draw()};$('#hh').oninput=()=>{H.h=+$('#hh').value;cancelAnimationFrame(H.anim);draw()};
+$('#hplay').onclick=()=>{cancelAnimationFrame(H.anim);if(rm){H.h=0.001;$('#hh').value=0.001;draw();return}const t0=performance.now(),h0=2;const st=t=>{const k=Math.min(1,(t-t0)/3200);H.h=Math.max(0.001,h0*Math.pow(1-k,2.2));$('#hh').value=H.h;draw();if(k<1)H.anim=requestAnimationFrame(st)};H.anim=requestAnimationFrame(st)};
+let hFn=null,hFi=-1;
+function draw(){if($('[data-v=home]').hidden)return;if(hFi!==H.i){const a=parse(HF[H.i][1]);hFn={f:compile(a),d:compile(deriv(a))};hFi=H.i}const{f,d}=hFn,rg=HF[H.i][2],x0=H.x0,h=H.h;
+  const y0=f(x0),x1=x0+h,y1=f(x1),ms=(y1-y0)/h,mt=d(x0);const yr=autoY([f],rg[0],rg[1]);const S={fs:[{f}],x:rg,y:yr,dark:1,pts:[],lines:[]};
+  if(Number.isFinite(mt))S.lines.push([...lineThrough(x0,y0,mt,rg[0],rg[1]),'rgba(255,255,255,.55)',[6,6],2]);
+  if(Number.isFinite(y1))S.lines.push([...lineThrough(x0,y0,ms,rg[0],rg[1]),'#ff9aa2',[],2.5]);
+  S.pts.push([x0,y0,0,'#ffffff']);if(Number.isFinite(y1))S.pts.push([x1,y1,0,'#ff9aa2']);plot(cv,S);
+  const f2=v=>Number.isFinite(v)?(+v.toFixed(3)).toString():'—';
+  $('#vinfo').innerHTML=r(`$x_0=${f2(x0)}$ · $h=${f2(h)}$`)+'<br>שיפוע המיתר: '+tx('\\frac{f(x_0+h)-f(x_0)}{h}')+` = <b style="color:#ff9aa2">${f2(ms)}</b><br>שיפוע המשיק: `+tx("f'(x_0)")+` = <b>${f2(mt)}</b>`}
+cv.addEventListener('pointerdown',e=>{const rr=cv.getBoundingClientRect(),R=HF[H.i][2];const x=R[0]+(R[1]-R[0])*(e.clientX-rr.left)/rr.width;H.x0=Math.min(R[1]-0.05,Math.max(R[0]+0.05,+x.toFixed(2)));$('#hx').value=H.x0;draw()});
+new ResizeObserver(draw).observe(cv);
+
+/* =================== DEEP-DIVE MODAL =================== */
+const undN=n=>LL(n).s.filter((_,j)=>S.und[n+'-'+j]).length;
+function scard(n,j){const s=LL(n).s[j],k=n+'-'+j,has=!!D[k];
+  return `<div class="card sitem${S.und[k]?' und':''}"${has?` data-k="${k}" tabindex="0" role="button"`:''}><span class="tag">${s[0]}</span><h3>${r(s[1])}</h3><div>${r(s[2])}</div>${has?'<span class="more">לחץ להסבר, דוגמה ואנימציה ▸</span>':''}</div>`}
+function undMeter(n){const el=$('#lund');if(!el)return;const t=LL(n).s.length,u=undN(n);el.innerHTML=`<small>ההבנה שלך בהרצאה: ${u} מתוך ${t} נושאים</small><div class="bar"><i style="width:${100*u/t}%"></i></div>`}
+let MK=null,runId=0,paused=false,spd=2,mAnim=null;
+const sleep=ms=>new Promise(res=>setTimeout(res,ms));
+async function wait(ms,id){let left=ms;while(left>0){if(id!==runId)throw 'stop';if(paused){await sleep(80);continue}const t=Math.min(30,left);await sleep(t);left-=t}if(id!==runId)throw 'stop'}
+async function typeIn(el,s,id){const parts=String(s).split(/(\$[^$]+\$)/).filter(Boolean);const car=document.createElement('span');car.className='caret';el.appendChild(car);
+  for(const p of parts){if(p.length>2&&p[0]==='$'){const m=document.createElement('span');m.className='pop';m.innerHTML=tx(p.slice(1,-1));el.insertBefore(m,car);await wait(260/spd,id)}
+    else{const t=document.createTextNode('');el.insertBefore(t,car);for(let i=0;i<p.length;i+=spd){t.data=p.slice(0,i+spd);await wait(26,id)}}}
+  car.remove()}
+function setProg(k,t){$('#mprog i').style.width=(100*k/t)+'%'}
+function gotBtn(){const g=$('#mgot'),on=!!S.und[MK];g.classList.toggle('on',on);g.textContent=on?'✓ הבנתי (לחץ לביטול)':'✓ הבנתי'}
+function endPlay(){const b=$('#mplay');b.textContent='▶ הפעל שוב';b.dataset.st='end';if(!S.und[MK])$('#mgot').classList.add('pulse')}
+function showAll(){runId++;paused=false;const d=D[MK];$('#mint').innerHTML=r(d.i);$('#msteps').innerHTML=d.st.map(s=>`<li>${r(s)}</li>`).join('');$('#mtkw').hidden=!d.t;$('#mtk').innerHTML=d.t?r(d.t):'';setProg(1,1);endPlay()}
+async function play(){const d=D[MK],id=++runId;paused=false;const b=$('#mplay');b.textContent='⏸ השהה';b.dataset.st='run';$('#mgot').classList.remove('pulse');
+  const tot=d.st.length+1+(d.t?1:0);$('#mint').innerHTML='';$('#msteps').innerHTML='';$('#mtkw').hidden=true;$('#mtk').innerHTML='';setProg(0,tot);
+  if(rm){showAll();return}
+  try{await typeIn($('#mint'),d.i,id);setProg(1,tot);await wait(500,id);
+    for(let k=0;k<d.st.length;k++){$$('#msteps li').forEach(x=>x.classList.remove('cur'));const li=document.createElement('li');li.className='cur';$('#msteps').appendChild(li);
+      li.scrollIntoView({block:'nearest',behavior:'smooth'});await typeIn(li,d.st[k],id);setProg(k+2,tot);await wait(700,id)}
+    $$('#msteps li').forEach(x=>x.classList.remove('cur'));
+    if(d.t){$('#mtkw').hidden=false;$('#mtkw').scrollIntoView({block:'nearest',behavior:'smooth'});await typeIn($('#mtk'),d.t,id);setProg(tot,tot)}endPlay()}catch(e){}}
+function vizRun(g){cancelAnimationFrame(mAnim);const w=$('#mvzw');if(!g){w.hidden=true;return}let S;try{S=gSpec(g)}catch(e){w.hidden=true;return}w.hidden=false;const PAL=['#ffe066','#ffffff','#ff9aa2','#7ee0c3'];
+  const labs=g.lab||g.f.map(s=>'y='+tex(parse(s)));
+  $('#mvzc').innerHTML=labs.map((s,i)=>`<span style="color:${PAL[i%4]};font-size:18px">●</span> ${tx(s)}`).join(' &nbsp; ')+(g.tan!=null?' &nbsp;· לבן: המשיק':'')+(g.ch?' &nbsp;· ורוד מקווקו: המיתר':'')+(g.band?' &nbsp;· הרצועה הצהובה: '+tx('L\\pm\\varepsilon'):'')+((g.vl||g.hl)?' &nbsp;· קווים מקווקוים: ישרים חשובים':'')+` <button id="mvr" style="min-height:34px;padding:2px 10px;margin-inline-start:8px;background:transparent;color:#fff;border-color:#ffffff55">↻ שוב</button>`;
+  $('#mvr').onclick=()=>vizRun(g);const t0=performance.now();
+  const fr=t=>{const k=rm?1:Math.min(1,Math.max(0,(t-t0-300)/1400));S.prog=k<1?k*k*(3-2*k):1;plot($('#mcv'),S);if(k<1)mAnim=requestAnimationFrame(fr)};mAnim=requestAnimationFrame(fr)}
+function openK(k){if(!D[k])return;MK=k;const[n,j]=k.split('-').map(Number),s=LL(n).s[j];
+  $('#mtag').textContent=s[0]+' · הרצאה '+n;$('#mtitle').innerHTML=r(s[1]);$('#mst').innerHTML=r(s[2]);$('#mq').innerHTML=r(D[k].q);gotBtn();
+  $('#mprev').disabled=!D[n+'-'+(j-1)];$('#mnext').disabled=!D[n+'-'+(j+1)];
+  const m=$('#mod');if(m.hidden){m.hidden=false;document.body.style.overflow='hidden';$('#mx').focus()}m.scrollTop=0;
+  vizRun(D[k].g);play()}
+function closeM(){runId++;cancelAnimationFrame(mAnim);$('#mod').hidden=true;document.body.style.overflow='';const k=MK;MK=null;if(!k)return;
+  const n=+k.split('-')[0];if(!$('[data-v=lec]').hidden&&curL===n){$('#ls').innerHTML=LL(n).s.map((_,j)=>scard(n,j)).join('');undMeter(n)}else if(!$('[data-v=sheet]').hidden)renderSheet();
+  const c=document.querySelector(`.sitem[data-k="${k}"]`);if(c)c.focus()}
+document.addEventListener('click',e=>{const c=e.target.closest('.sitem[data-k]');if(c&&$('#mod').hidden)openK(c.dataset.k)});
+document.addEventListener('keydown',e=>{if(!$('#mod').hidden){if(e.key==='Escape')closeM();return}const c=e.target.closest&&e.target.closest('.sitem[data-k]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openK(c.dataset.k)}});
+$('#mod').onclick=e=>{if(e.target.id==='mod')closeM()};$('#mx').onclick=closeM;
+$('#mplay').onclick=()=>{const b=$('#mplay');if(b.dataset.st==='end'){play();return}paused=!paused;b.textContent=paused?'▶ המשך':'⏸ השהה'};
+$('#mall').onclick=showAll;$('#mre').onclick=()=>{vizRun(D[MK].g);play()};$('#mspd').onchange=e=>spd=+e.target.value;
+const mstep=d=>{const[n,j]=MK.split('-').map(Number);const nk=n+'-'+(j+d);if(D[nk])openK(nk)};
+$('#mprev').onclick=()=>mstep(-1);$('#mnext').onclick=()=>mstep(1);
+$('#mgot').onclick=()=>{const k=MK;if(S.und[k])delete S.und[k];else{S.und[k]=1;toast('מעולה! סימנת שהבנת את הנושא')}save();$('#mgot').classList.remove('pulse');gotBtn()};
+
+/* ---------- init ---------- */
+renderMath($('#viz'));renderMath($('[data-v=tools]'));draw();route();
+
+}
+</script>
+</body>
+</html>

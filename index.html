@@ -914,7 +914,8 @@ async function typeIn(el,s,id){const P=prep(s);if(P.lead){const ld=document.crea
   for(let p of parts){if(p.length>2&&p[0]==='$'){const t=p.slice(1,-1),big=BIGM(t);const m=document.createElement('span');m.className=big?'mblock pop':'pop';m.innerHTML=tx(t);el.insertBefore(m,car);afterBlock=big;await wait((big?420:260)/spd,id)}
     else{if(afterBlock)p=p.replace(/^\s*[.,;:]\s*/,'');afterBlock=false;if(!p)continue;const t=document.createTextNode('');el.insertBefore(t,car);for(let i=0;i<p.length;i+=spd){t.data=p.slice(0,i+spd);await wait(26,id)}}}
   car.remove()}
-const BIGM=t=>t.length>=24||(/\\frac|\\int|\\sum|\\lim|cases|\\Rightarrow|\\iff/.test(t)&&t.length>=12);
+const visL=t=>t.replace(/\\operatorname\{(\w+)\}/g,'$1').replace(/\\(left|right|displaystyle|,|;)/g,'').replace(/\\[a-zA-Z]+/g,'x').replace(/[{}^_ ]/g,'').length;
+const BIGM=t=>visL(t)>=17||(/\\frac|\\int|\\sum|\\lim|cases|\\Rightarrow|\\iff/.test(t)&&visL(t)>=9);
 function rB(s){const P=prep(s);let out=P.lead?`<span class="mblock">${tx(P.lead)}</span>`:'';let afterBlock=false;
   P.s.split(/(\$[^$]+\$)/).forEach(p=>{if(!p)return;if(p.length>2&&p[0]==='$'){const m=p.slice(1,-1);if(BIGM(m)){out+=`<span class="mblock">${tx(m)}</span>`;afterBlock=true}else{out+=tx(m);afterBlock=false}}else{let q=p;if(afterBlock)q=q.replace(/^\s*[.,;:]\s*/,'');out+=esc(q);afterBlock=false}});return out}
 function setProg(k,t){$('#mprog i').style.width=(100*k/t)+'%'}

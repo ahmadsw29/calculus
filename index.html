@@ -25,6 +25,13 @@ input,select,textarea{font:16px Assistant,sans-serif;color:var(--ink);background
 .mut{color:var(--mut)}.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .mlead{display:block;text-align:right;margin:2px 0 4px}.mlead .katex{font-size:1.1em}
+.nu{display:block;margin-top:10px;min-height:40px;font-size:15px;font-weight:600;background:transparent;border:1.5px dashed var(--blue);color:var(--blue)}
+.nu:hover,.nu2:hover{background:color-mix(in srgb,var(--blue) 10%,transparent)}.nu2{border:1.5px dashed var(--blue);color:var(--blue);background:transparent}
+#malt{border:2px solid var(--blue);border-radius:14px;padding:16px 18px;font-size:19px;line-height:2;background:color-mix(in srgb,var(--blue) 6%,var(--card))}
+#malt .an{display:flex;gap:10px;align-items:flex-start;background:var(--hl);color:light-dark(#2b2300,#fff3c4);border-radius:12px;padding:10px 14px;margin-bottom:12px}#malt .an b{flex:none}
+#malt ol{margin:6px 0 12px;padding-inline-start:26px}#malt li{margin:6px 0}
+#malt .ck{border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}#malt .ans{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--okbg);border:1.5px solid var(--ok)}
+#malt .ask{display:inline-flex;margin-top:12px;font-size:16px}
 </style>
 </head>
 <body>
@@ -382,11 +389,12 @@ code{background:var(--grid);padding:1px 6px;border-radius:6px;font-size:15px}
   <div id="mhead"><span class="tag" id="mtag"></span><h2 id="mtitle"></h2><div id="mst"></div><button id="mx" aria-label="סגור">✕</button><div id="mprog"><i></i></div></div>
   <div id="mbody">
     <div class="mblk"><h3>הרעיון במילים פשוטות</h3><div id="mint"></div></div>
+    <div class="mblk" id="maltw" hidden><h3>הסבר אחר, פשוט יותר</h3><div id="malt"></div></div>
     <div class="mblk" id="mvzw"><div id="mvz"><canvas id="mcv" aria-label="גרף מונפש של הדוגמה"></canvas><div id="mvzc"></div></div></div>
     <div class="mblk"><h3>דוגמה, צעד אחרי צעד</h3><div id="mq"></div><ol id="msteps"></ol></div>
     <div class="mblk" id="mtkw" hidden><h3>הכלל לזכור</h3><div id="mtk"></div></div>
   </div>
-  <div id="mctl"><button class="pri" id="mplay">⏸ השהה</button><button id="mall">הצג הכול</button><button id="mre">↻ מההתחלה</button><label class="mut" style="display:flex;gap:6px;align-items:center">מהירות<select id="mspd"><option value="1">איטי</option><option value="2" selected>רגיל</option><option value="5">מהיר</option></select></label></div>
+  <div id="mctl"><button class="pri" id="mplay">⏸ השהה</button><button id="mall">הצג הכול</button><button id="mre">↻ מההתחלה</button><button id="mnu" class="nu2">לא הבנתי? הסבר פשוט יותר</button><label class="mut" style="display:flex;gap:6px;align-items:center">מהירות<select id="mspd"><option value="1">איטי</option><option value="2" selected>רגיל</option><option value="5">מהיר</option></select></label></div>
   <div id="mfoot"><button id="mprev">→ הקודם</button><button id="mgot">✓ הבנתי</button><button id="mnext">הבא ←</button></div>
 </div></div>
 
@@ -394,8 +402,9 @@ code{background:var(--grid);padding:1px 6px;border-radius:6px;font-size:15px}
 <footer class="wrap mut" style="font-size:14px;padding:20px;border-top:1px solid var(--line)">החומר כאן מבוסס על קובצי ההרצאות 9–20 של הקורס (0509-1746). אם יש הבדל בסימונים, הסימונים של המרצה קובעים. המחשבונים נותנים הערכה ועזרה, לא הוכחה. ההתקדמות שלך נשמרת אוטומטית<span id="sync"></span>.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="data.js?v=1797941856"></script>
-<script src="deep.js?v=1797941856"></script>
+<script src="data.js?v=1797943119"></script>
+<script src="alt.js?v=1797943119"></script>
+<script src="deep.js?v=1797943119"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -905,7 +914,7 @@ new ResizeObserver(draw).observe(cv);
 /* =================== DEEP-DIVE MODAL =================== */
 const undN=n=>LL(n).s.filter((_,j)=>S.und[n+'-'+j]).length;
 function scard(n,j){const s=LL(n).s[j],k=n+'-'+j,has=!!D[k];
-  return `<div class="card sitem${S.und[k]?' und':''}"${has?` data-k="${k}" tabindex="0" role="button"`:''}><span class="tag">${s[0]}</span><h3>${r(s[1])}</h3><div>${r(s[2])}</div>${has?'<span class="more">לחץ להסבר, דוגמה ואנימציה ▸</span>':''}</div>`}
+  return `<div class="card sitem${S.und[k]?' und':''}"${has?` data-k="${k}" tabindex="0" role="button"`:''}><span class="tag">${s[0]}</span><h3>${r(s[1])}</h3><div>${r(s[2])}</div>${has?'<span class="more">לחץ להסבר, דוגמה ואנימציה ▸</span>':''}${has&&A[k]?'<button class="nu" data-nu="'+k+'">לא הבנתי? הסבר פשוט יותר</button>':''}</div>`}
 function undMeter(n){const el=$('#lund');if(!el)return;const t=LL(n).s.length,u=undN(n);el.innerHTML=`<small>ההבנה שלך בהרצאה: ${u} מתוך ${t} נושאים</small><div class="bar"><i style="width:${100*u/t}%"></i></div>`}
 let MK=null,runId=0,paused=false,spd=2,mAnim=null;
 const sleep=ms=>new Promise(res=>setTimeout(res,ms));
@@ -957,15 +966,22 @@ async function vizRun(g){cancelAnimationFrame(mAnim);const tok=++vzTok;const w=$
   else if(!g.p||!g.p.length){const xa=a+(b-a)*.12,xb=a+(b-a)*.88;await anim(3400,k=>{const u=k<.5?k*2:2-k*2,x=xa+(xb-xa)*u*u*(3-2*u),y=f(x);S.pts=Number.isFinite(y)?[P(x,y,'#fff')]:[];vzDraw(S);ro(`${tx('x='+fmt(x))} &nbsp; ${tx('f(x)='+fmt(y))}`)},tok);S.pts=[]}
   if(tok!==vzTok)return;S.pts=S.pts.concat(keep.pts.filter(q=>!S.pts.some(z=>z[0]===q[0]&&z[1]===q[1])));if(!(g.tan!=null&&!g.ch)&&!(g.ch&&g.tan!=null)&&!g.ch)S.lines=keep.lines;S.band=g.band;vzDraw(S);VZ.ready=true;if(VZ.pend!=null)vizStep(VZ.pend)}
 function vizStep(k){if(!VZ||!VZ.g.s)return;if(!VZ.ready){VZ.pend=k;return}let ov=null;for(let i=0;i<=k;i++)if(VZ.g.s[i])ov=Object.assign(ov||{},VZ.g.s[i]);if(!ov)return;const g={...VZ.g,...ov};let S;try{S=vzSpec(g)}catch(e){return}S.prog=1;vzTok++;VZ.S=S;vzDraw(S);if(ov.note)ro(r(ov.note))}
-function openK(k){if(!D[k])return;MK=k;const[n,j]=k.split('-').map(Number),s=LL(n).s[j];
+function altShow(k){const a=A[k];if(!a)return;const[n,j]=k.split('-').map(Number),s=LL(n).s[j];
+  const q=`אני לומד חדו"א 1 (הרצאה ${n}). לא הבנתי את הנושא "${s[1].replace(/\$/g,'')}": ${s[2].replace(/\$/g,'')}\nתסביר לי בעברית, בצורה פשוטה מאוד, עם דוגמה במספרים ושרטוט, ותשאיר נוסחאות ארוכות בשורה נפרדת.`;
+  $('#malt').innerHTML=`<div class="an"><b>במילים של יום-יום:</b><span>${rB(a.a)}</span></div><b>הדוגמה הכי פשוטה, צעד קטן אחרי צעד:</b><ol>${a.e.map(x=>`<li>${rB(x)}</li>`).join('')}</ol>
+   <div class="ck"><b>בדוק את עצמך:</b> ${rB(a.c[0])}<div><button id="mans" style="margin-top:8px">הראה תשובה</button></div><div class="ans" hidden>${rB(a.c[1])}</div></div>
+   <a class="btn ask" href="https://claude.ai/new?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">עדיין לא ברור? שאל את Claude על הנושא הזה ↗</a>`;
+  $('#mans').onclick=()=>{$('#malt .ans').hidden=false;$('#mans').hidden=true};$('#maltw').hidden=false;$('#mnu').hidden=true;$('#maltw').scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})}
+$('#mnu').onclick=()=>altShow(MK);
+function openK(k,alt){if(!D[k])return;MK=k;$('#maltw').hidden=true;$('#mnu').hidden=!A[k];const[n,j]=k.split('-').map(Number),s=LL(n).s[j];
   $('#mtag').textContent=s[0]+' · הרצאה '+n;$('#mtitle').innerHTML=r(s[1]);$('#mst').innerHTML=r(s[2]);$('#mq').innerHTML=rB(D[k].q);gotBtn();
   $('#mprev').disabled=!D[n+'-'+(j-1)];$('#mnext').disabled=!D[n+'-'+(j+1)];
   const m=$('#mod');if(m.hidden){m.hidden=false;document.body.style.overflow='hidden';$('#mx').focus()}m.scrollTop=0;
-  vizRun(D[k].g);play()}
+  vizRun(D[k].g);if(alt){showAll();requestAnimationFrame(()=>altShow(k))}else play()}
 function closeM(){runId++;cancelAnimationFrame(mAnim);$('#mod').hidden=true;document.body.style.overflow='';const k=MK;MK=null;if(!k)return;
   const n=+k.split('-')[0];if(!$('[data-v=lec]').hidden&&curL===n){$('#ls').innerHTML=LL(n).s.map((_,j)=>scard(n,j)).join('');undMeter(n)}else if(!$('[data-v=sheet]').hidden)renderSheet();
   const c=document.querySelector(`.sitem[data-k="${k}"]`);if(c)c.focus()}
-document.addEventListener('click',e=>{const c=e.target.closest('.sitem[data-k]');if(c&&$('#mod').hidden)openK(c.dataset.k)});
+document.addEventListener('click',e=>{const nu=e.target.closest('[data-nu]');if(nu){e.stopPropagation();openK(nu.dataset.nu,true);return}const c=e.target.closest('.sitem[data-k]');if(c&&$('#mod').hidden)openK(c.dataset.k)});
 document.addEventListener('keydown',e=>{if(!$('#mod').hidden){if(e.key==='Escape')closeM();return}const c=e.target.closest&&e.target.closest('.sitem[data-k]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openK(c.dataset.k)}});
 $('#mod').onclick=e=>{if(e.target.id==='mod')closeM()};$('#mx').onclick=closeM;
 $('#mplay').onclick=()=>{const b=$('#mplay');if(b.dataset.st==='end'){play();return}paused=!paused;b.textContent=paused?'▶ המשך':'⏸ השהה'};

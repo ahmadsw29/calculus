@@ -32,6 +32,8 @@ input,select,textarea{font:16px Assistant,sans-serif;color:var(--ink);background
 #malt ol{margin:6px 0 12px;padding-inline-start:26px}#malt li{margin:6px 0}
 #malt .ck{border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}#malt .ans{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--okbg);border:1.5px solid var(--ok)}
 #malt .ask{display:inline-flex;margin-top:12px;font-size:16px}
+.sxb{display:block;margin-top:8px;min-height:34px;padding:4px 12px;font-size:14.5px;font-weight:600;background:transparent;border:1.5px dashed var(--blue);color:var(--blue)}
+.sxd{margin-top:10px;padding:12px 14px;border-radius:12px;border:2px solid var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--card));font-size:18px;line-height:2}.sxd .ask{display:inline-flex;margin-top:10px;font-size:15px}
 </style>
 </head>
 <body>
@@ -402,9 +404,10 @@ code{background:var(--grid);padding:1px 6px;border-radius:6px;font-size:15px}
 <footer class="wrap mut" style="font-size:14px;padding:20px;border-top:1px solid var(--line)">החומר כאן מבוסס על קובצי ההרצאות 9–20 של הקורס (0509-1746). אם יש הבדל בסימונים, הסימונים של המרצה קובעים. המחשבונים נותנים הערכה ועזרה, לא הוכחה. ההתקדמות שלך נשמרת אוטומטית<span id="sync"></span>.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="data.js?v=1797943119"></script>
-<script src="alt.js?v=1797943119"></script>
-<script src="deep.js?v=1797943119"></script>
+<script src="data.js?v=1797943838"></script>
+<script src="alt.js?v=1797943838"></script>
+<script src="steps.js?v=1797943838"></script>
+<script src="deep.js?v=1797943838"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -481,7 +484,7 @@ function renderLec(n){curL=n;const l=LL(n);S.last=n;
   const tb=$('#ltool');tb.hidden=!l.tool;tb.onclick=()=>{setTool(l.tool);location.hash='#tools'};
   $('#toquiz').onclick=e=>{e.preventDefault();$('#lquiz').scrollIntoView({behavior:'smooth'})};
   $('#ls').innerHTML=l.s.map((s,j)=>scard(n,j)).join('');undMeter(n);
-  $('#lx').innerHTML=`<p style="font-size:18px">${r(l.x.q)}</p><ol class="steps">${l.x.st.map((s,i)=>`<li class="${i?'hid':''}">${r(s)}</li>`).join('')}</ol><button class="pri" id="nx">הצג את השלב הבא</button> <button id="nxa">הצג הכול</button>`;
+  $('#lx').innerHTML=`<p style="font-size:18px">${r(l.x.q)}</p><ol class="steps">${l.x.st.map((s,i)=>`<li class="${i?'hid':''}">${r(s)}${XS[l.n]?sxBtn('x',l.n,i):''}</li>`).join('')}</ol><button class="pri" id="nx">הצג את השלב הבא</button> <button id="nxa">הצג הכול</button>`;
   const show=all=>{const h=$$('#lx li.hid');(all?h:h.slice(0,1)).forEach(x=>x.classList.remove('hid'));if($$('#lx li.hid').length===0){$('#nx').hidden=true;$('#nxa').hidden=true}};
   $('#nx').onclick=()=>show(false);$('#nxa').onclick=()=>show(true);
   const qs=QS.filter(q=>q.l===n);let ans=0,good=0;const lq=$('#lq');lq.innerHTML='';
@@ -930,13 +933,13 @@ function rB(s){const P=prep(s);let out=P.lead?`<span class="mblock">${tx(P.lead)
 function setProg(k,t){$('#mprog i').style.width=(100*k/t)+'%'}
 function gotBtn(){const g=$('#mgot'),on=!!S.und[MK];g.classList.toggle('on',on);g.textContent=on?'✓ הבנתי (לחץ לביטול)':'✓ הבנתי'}
 function endPlay(){const b=$('#mplay');b.textContent='▶ הפעל שוב';b.dataset.st='end';if(!S.und[MK])$('#mgot').classList.add('pulse')}
-function showAll(){runId++;paused=false;const d=D[MK];$('#mint').innerHTML=rB(d.i);$('#msteps').innerHTML=d.st.map(s=>`<li>${rB(s)}</li>`).join('');$('#mtkw').hidden=!d.t;$('#mtk').innerHTML=d.t?rB(d.t):'';setProg(1,1);vizStep(d.st.length-1);endPlay()}
+function showAll(){runId++;paused=false;const d=D[MK];$('#mint').innerHTML=rB(d.i);$('#msteps').innerHTML=d.st.map((s,i)=>`<li>${rB(s)}${SS[MK]?sxBtn('m',MK,i):''}</li>`).join('');$('#mtkw').hidden=!d.t;$('#mtk').innerHTML=d.t?rB(d.t):'';setProg(1,1);vizStep(d.st.length-1);endPlay()}
 async function play(){const d=D[MK],id=++runId;paused=false;const b=$('#mplay');b.textContent='⏸ השהה';b.dataset.st='run';$('#mgot').classList.remove('pulse');
   const tot=d.st.length+1+(d.t?1:0);$('#mint').innerHTML='';$('#msteps').innerHTML='';$('#mtkw').hidden=true;$('#mtk').innerHTML='';setProg(0,tot);
   if(rm){showAll();return}
   try{await typeIn($('#mint'),d.i,id);setProg(1,tot);await wait(500,id);
     for(let k=0;k<d.st.length;k++){$$('#msteps li').forEach(x=>x.classList.remove('cur'));const li=document.createElement('li');li.className='cur';$('#msteps').appendChild(li);vizStep(k);
-      li.scrollIntoView({block:'nearest',behavior:'smooth'});await typeIn(li,d.st[k],id);setProg(k+2,tot);await wait(700,id)}
+      li.scrollIntoView({block:'nearest',behavior:'smooth'});await typeIn(li,d.st[k],id);if(SS[MK])li.insertAdjacentHTML('beforeend',sxBtn('m',MK,k));setProg(k+2,tot);await wait(700,id)}
     $$('#msteps li').forEach(x=>x.classList.remove('cur'));
     if(d.t){$('#mtkw').hidden=false;$('#mtkw').scrollIntoView({block:'nearest',behavior:'smooth'});await typeIn($('#mtk'),d.t,id);setProg(tot,tot)}endPlay()}catch(e){}}
 const PALD=['#ffe066','#ffffff','#ff9aa2','#7ee0c3'];
@@ -966,6 +969,12 @@ async function vizRun(g){cancelAnimationFrame(mAnim);const tok=++vzTok;const w=$
   else if(!g.p||!g.p.length){const xa=a+(b-a)*.12,xb=a+(b-a)*.88;await anim(3400,k=>{const u=k<.5?k*2:2-k*2,x=xa+(xb-xa)*u*u*(3-2*u),y=f(x);S.pts=Number.isFinite(y)?[P(x,y,'#fff')]:[];vzDraw(S);ro(`${tx('x='+fmt(x))} &nbsp; ${tx('f(x)='+fmt(y))}`)},tok);S.pts=[]}
   if(tok!==vzTok)return;S.pts=S.pts.concat(keep.pts.filter(q=>!S.pts.some(z=>z[0]===q[0]&&z[1]===q[1])));if(!(g.tan!=null&&!g.ch)&&!(g.ch&&g.tan!=null)&&!g.ch)S.lines=keep.lines;S.band=g.band;vzDraw(S);VZ.ready=true;if(VZ.pend!=null)vizStep(VZ.pend)}
 function vizStep(k){if(!VZ||!VZ.g.s)return;if(!VZ.ready){VZ.pend=k;return}let ov=null;for(let i=0;i<=k;i++)if(VZ.g.s[i])ov=Object.assign(ov||{},VZ.g.s[i]);if(!ov)return;const g={...VZ.g,...ov};let S;try{S=vzSpec(g)}catch(e){return}S.prog=1;vzTok++;VZ.S=S;vzDraw(S);if(ov.note)ro(r(ov.note))}
+const sxBtn=(kind,key,i)=>`<button class="sxb" data-sx="${kind}|${key}|${i}">לא הבנתי את השלב הזה</button>`;
+function sxToggle(btn){const[kind,key,i]=btn.dataset.sx.split('|');const li=btn.closest('li');let box=li.querySelector('.sxd');if(box){box.remove();btn.textContent='לא הבנתי את השלב הזה';return}
+  const txt=kind==='m'?(SS[key]||[])[+i]:(XS[key]||[])[+i];if(!txt)return;let topic,step;if(kind==='m'){const[n,j]=key.split('-').map(Number);topic=LL(n).s[j][1];step=D[key].st[+i]}else{topic='דוגמה פתורה, הרצאה '+key;step=LL(+key).x.st[+i]}
+  const q=`אני לומד חדו"א 1. בנושא "${topic.replace(/\$/g,'')}" יש שלב שלא הבנתי:\n${step}\nתסביר לי את השלב הזה בעברית, לאט ובפשטות, עם מספרים, ותשאיר נוסחאות ארוכות בשורה נפרדת.`;
+  box=document.createElement('div');box.className='sxd';box.innerHTML=`<b>בפירוט, לאט:</b><div>${rB(txt)}</div><a class="btn ask" href="https://claude.ai/new?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">עדיין לא ברור? שאל את Claude על השלב הזה ↗</a>`;li.appendChild(box);btn.textContent='סגור את הפירוט';
+  if(kind==='m'){try{vizStep(+i)}catch(e){}}}
 function altShow(k){const a=A[k];if(!a)return;const[n,j]=k.split('-').map(Number),s=LL(n).s[j];
   const q=`אני לומד חדו"א 1 (הרצאה ${n}). לא הבנתי את הנושא "${s[1].replace(/\$/g,'')}": ${s[2].replace(/\$/g,'')}\nתסביר לי בעברית, בצורה פשוטה מאוד, עם דוגמה במספרים ושרטוט, ותשאיר נוסחאות ארוכות בשורה נפרדת.`;
   $('#malt').innerHTML=`<div class="an"><b>במילים של יום-יום:</b><span>${rB(a.a)}</span></div><b>הדוגמה הכי פשוטה, צעד קטן אחרי צעד:</b><ol>${a.e.map(x=>`<li>${rB(x)}</li>`).join('')}</ol>
@@ -981,7 +990,7 @@ function openK(k,alt){if(!D[k])return;MK=k;$('#maltw').hidden=true;$('#mnu').hid
 function closeM(){runId++;cancelAnimationFrame(mAnim);$('#mod').hidden=true;document.body.style.overflow='';const k=MK;MK=null;if(!k)return;
   const n=+k.split('-')[0];if(!$('[data-v=lec]').hidden&&curL===n){$('#ls').innerHTML=LL(n).s.map((_,j)=>scard(n,j)).join('');undMeter(n)}else if(!$('[data-v=sheet]').hidden)renderSheet();
   const c=document.querySelector(`.sitem[data-k="${k}"]`);if(c)c.focus()}
-document.addEventListener('click',e=>{const nu=e.target.closest('[data-nu]');if(nu){e.stopPropagation();openK(nu.dataset.nu,true);return}const c=e.target.closest('.sitem[data-k]');if(c&&$('#mod').hidden)openK(c.dataset.k)});
+document.addEventListener('click',e=>{const sx=e.target.closest('[data-sx]');if(sx){e.stopPropagation();sxToggle(sx);return}const nu=e.target.closest('[data-nu]');if(nu){e.stopPropagation();openK(nu.dataset.nu,true);return}const c=e.target.closest('.sitem[data-k]');if(c&&$('#mod').hidden)openK(c.dataset.k)});
 document.addEventListener('keydown',e=>{if(!$('#mod').hidden){if(e.key==='Escape')closeM();return}const c=e.target.closest&&e.target.closest('.sitem[data-k]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openK(c.dataset.k)}});
 $('#mod').onclick=e=>{if(e.target.id==='mod')closeM()};$('#mx').onclick=closeM;
 $('#mplay').onclick=()=>{const b=$('#mplay');if(b.dataset.st==='end'){play();return}paused=!paused;b.textContent=paused?'▶ המשך':'⏸ השהה'};
